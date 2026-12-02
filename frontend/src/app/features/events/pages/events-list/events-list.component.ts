@@ -327,7 +327,11 @@ export class EventsListComponent implements OnInit {
 	}
 
 	async create() {
-		const eventData = await this.modalService.componentModal(EventCreateModalComponent);
+		const eventData = await this.modalService.componentModal(
+			EventCreateModalComponent,
+			{},
+			{ cssClass: "dialog-brand" },
+		);
 		if (!eventData) return;
 
 		const event = await this.api.EventsApi.createEvent(eventData).then((res) => res.data);

@@ -2549,6 +2549,12 @@ export namespace SDK {
     export interface EventCreateBody {
         /**
          * 
+         * @type {Array<number>}
+         * @memberof EventCreateBody
+         */
+        'groupsIds'?: Array<number>;
+        /**
+         * 
          * @type {string}
          * @memberof EventCreateBody
          */
@@ -2577,6 +2583,12 @@ export namespace SDK {
          * @memberof EventCreateBody
          */
         'type': string | null;
+        /**
+         * 
+         * @type {boolean}
+         * @memberof EventCreateBody
+         */
+        'leadersEvent'?: boolean;
     }
     
         /**

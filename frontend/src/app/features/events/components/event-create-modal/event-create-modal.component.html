@@ -1,43 +1,46 @@
 <bo-modal-layout>
 	<h4 slot="title">Vytvořit akci</h4>
-	<form [formGroup]="form" #eventForm [class.was-validated]="showValidationErrors">
-		<ion-list>
-			<ion-item>
-				<ion-input
-					label="Název"
-					labelPlacement="stacked"
-					type="text"
-					formControlName="name"
-					placeholder="Neočekávaný dýchánek"
-					required
-				></ion-input>
-			</ion-item>
 
-			<ion-item>
-				<ion-input
-					label="Datum"
-					labelPlacement="stacked"
-					type="date"
-					formControlName="dateFrom"
-					placeholder="Začátek"
-					required
-				></ion-input>
-			</ion-item>
+	<form
+		class="bm-body ec-form"
+		[formGroup]="form"
+		[class.was-validated]="showValidationErrors"
+		(ngSubmit)="createEvent()"
+	>
+		<label class="ec-field">
+			<span class="ec-label">Název</span>
+			<input
+				class="ec-input"
+				type="text"
+				formControlName="name"
+				placeholder="Neočekávaný dýchánek"
+				autofocus
+				required
+			/>
+		</label>
 
-			<ion-item>
-				<ion-input
-					label="Datum"
-					labelPlacement="stacked"
-					type="date"
-					formControlName="dateTill"
-					placeholder="Konec"
-					required
-				></ion-input>
-			</ion-item>
-		</ion-list>
+		<div class="ec-range">
+			<label class="ec-field">
+				<span class="ec-label">Od</span>
+				<input class="ec-input" type="date" formControlName="dateFrom" required />
+			</label>
+			<label class="ec-field">
+				<span class="ec-label">Do</span>
+				<input class="ec-input" type="date" formControlName="dateTill" required />
+			</label>
+		</div>
+
+		<div class="ec-field" role="group" aria-label="Oddíl">
+			<span class="ec-label">Oddíl</span>
+			<bo-group-select formControlName="groupsIds" [multiple]="true"></bo-group-select>
+			<bo-switch [checked]="leadersEvent()" (checkedChange)="setLeadersEvent($event)">Akce pro vedoucí</bo-switch>
+		</div>
+
+		<button type="submit" class="bm-visually-hidden" tabindex="-1">Vytvořit</button>
 	</form>
-	<ion-buttons slot="buttons">
-		<ion-button (click)="close.emit()" color="secondary">Zrušit</ion-button>
-		<ion-button (click)="createEvent()" color="primary">Vytvořit</ion-button>
-	</ion-buttons>
+
+	<div slot="buttons" class="bm-buttons">
+		<button type="button" class="bm-btn-ghost" (click)="close.emit()">Zrušit</button>
+		<button type="button" class="bm-btn-primary" (click)="createEvent()">Vytvořit</button>
+	</div>
 </bo-modal-layout>

@@ -23,6 +23,7 @@ import { EVENT_KIND_OPTIONS, EventKinds } from "src/app/core/config/event-kinds"
 import { EventTypeID } from "src/app/core/config/event-types";
 import { EventCardComponent } from "src/app/shared/components/event-card/event-card.component";
 import { GroupsSelectComponent } from "src/app/shared/components/groups-select/groups-select.component";
+import { SwitchComponent } from "src/app/shared/components/switch/switch.component";
 import { ItemComponent } from "src/app/shared/components/item/item.component";
 import { LocationMapComponent } from "src/app/shared/components/location-map/location-map.component";
 import { DateRangePipe } from "src/app/shared/pipes/date-range.pipe";
@@ -60,6 +61,7 @@ import { RiverSelectModalComponent } from "../river-select-modal/river-select-mo
 		EditButtonMarkdownComponent,
 		EditButtonLocationComponent,
 		GroupsSelectComponent,
+		SwitchComponent,
 		EventTypeSelectorComponent,
 		DateRangePipe,
 		MarkdownPipe,
@@ -80,6 +82,10 @@ export class EventInfoComponent {
 		const keep = allowed ? !!current && allowed.includes(current) : !!current;
 		const type = keep ? undefined : EventKinds[kind].type;
 		this.update.emit(type ? { kind, type } : { kind });
+	}
+
+	setLeadersEvent(leadersEvent: boolean) {
+		this.update.emit(leadersEvent ? { leadersEvent, groupsIds: [] } : { leadersEvent });
 	}
 	change = output<void>();
 

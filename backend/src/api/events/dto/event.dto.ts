@@ -118,6 +118,12 @@ export class EventCreateBody implements Pick<Event, "name" | "description" | "da
 	@IsString() dateTill!: string;
 	@IsOptional() @Trim() @IsString() description!: string | null;
 	@IsOptional() @IsString() type!: string | null;
+	@IsOptional() @IsBoolean() leadersEvent?: boolean;
+
+	@ApiPropertyOptional({ type: "number", isArray: true })
+	@IsOptional()
+	@IsNumber({}, { each: true })
+	groupsIds?: number[];
 }
 
 export class EventUpdateBody {

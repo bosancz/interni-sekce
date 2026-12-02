@@ -382,6 +382,11 @@ export class EventsRepository {
 	}
 
 	async createEvent(data: Partial<Event>) {
+		if (data.groupsIds) {
+			data.groups = data.groupsIds.map((id) => ({ id }) as Group);
+			delete data.groupsIds;
+		}
+
 		return this.eventsRepository.save(data);
 	}
 

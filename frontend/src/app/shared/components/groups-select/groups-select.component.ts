@@ -1,17 +1,5 @@
-import {
-	AfterViewInit,
-	Component,
-	computed,
-	ElementRef,
-	forwardRef,
-	input,
-	model,
-	OnInit,
-	signal,
-} from "@angular/core";
+import { AfterViewInit, Component, ElementRef, forwardRef, input, OnInit, signal } from "@angular/core";
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { IonCheckbox } from "@ionic/angular/standalone";
-import { LeadersEventGroup } from "src/app/core/config/leaders-event";
 import { ApiService } from "src/app/core/services/api.service";
 import { SDK } from "src/sdk";
 
@@ -19,7 +7,6 @@ import { SDK } from "src/sdk";
 	selector: "bo-group-select",
 	templateUrl: "./groups-select.component.html",
 	styleUrls: ["./groups-select.component.scss"],
-	imports: [IonCheckbox],
 	providers: [
 		{
 			provide: NG_VALUE_ACCESSOR,
@@ -37,17 +24,11 @@ export class GroupsSelectComponent implements OnInit, ControlValueAccessor, Afte
 
 	selectedGroups = signal<number[]>([]);
 
-	childrenGroups = computed(() => this.groups()?.filter((group) => group.children) ?? []);
-
 	disabled = signal<boolean>(false);
 	readonly = input<boolean>(false);
 	multiple = input<boolean>(false);
 	required = input<boolean>(false);
-	leadersOption = input<boolean>(false);
 	includeInactive = input<boolean>(false);
-	leadersEvent = model<boolean>(false);
-
-	readonly leadersGroup = LeadersEventGroup;
 
 	onChange: (value: number | number[]) => void = () => {};
 	onTouched: () => void = () => {};
@@ -81,25 +62,6 @@ export class GroupsSelectComponent implements OnInit, ControlValueAccessor, Afte
 		return this.selectedGroups().indexOf(groupId) !== -1;
 	}
 
-	selectAll(checked: boolean): void {
-		if (this.disabled() || this.readonly() || !this.multiple()) return;
-
-		const childrenIds = this.childrenGroups().map((group) => group.id);
-
-		if (checked) {
-			this.selectedGroups.update((groups) => [...groups, ...childrenIds.filter((id) => !groups.includes(id))]);
-		} else {
-			this.selectedGroups.update((groups) => groups.filter((id) => !childrenIds.includes(id)));
-		}
-
-		this.emitChange();
-	}
-
-	isSelectedAll(): boolean {
-		const children = this.childrenGroups();
-		return children.length > 0 && children.every((group) => this.selectedGroups().includes(group.id));
-	}
-
 	toggleGroup(groupId: number) {
 		if (this.disabled() || this.readonly()) return;
 
@@ -115,11 +77,6 @@ export class GroupsSelectComponent implements OnInit, ControlValueAccessor, Afte
 		}
 
 		this.emitChange();
-	}
-
-	toggleLeaders() {
-		if (this.disabled() || this.readonly()) return;
-		this.leadersEvent.update((value) => !value);
 	}
 
 	private emitIonStyle() {
@@ -155,6 +112,5 @@ export class GroupsSelectComponent implements OnInit, ControlValueAccessor, Afte
 	}
 	setDisabledState(isDisabled: boolean): void {
 		this.disabled.set(isDisabled);
-		this.selectedGroups.set([]);
 	}
 }
