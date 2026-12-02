@@ -1026,10 +1026,60 @@ export namespace SDK {
         'nextRunAt'?: string | null;
         /**
          * 
+         * @type {BackupSettingsResponse}
+         * @memberof BackupScheduleResponse
+         */
+        'settings'?: BackupSettingsResponse | null;
+        /**
+         * 
          * @type {string}
          * @memberof BackupScheduleResponse
          */
         'updatedAt': string;
+    }
+    
+        /**
+     * 
+     * @export
+     * @interface BackupSettingsResponse
+     */
+    export interface BackupSettingsResponse {
+        /**
+         * 
+         * @type {number}
+         * @memberof BackupSettingsResponse
+         */
+        'databaseKeepDays'?: number | null;
+        /**
+         * 
+         * @type {number}
+         * @memberof BackupSettingsResponse
+         */
+        'databaseKeepMonths'?: number | null;
+        /**
+         * 
+         * @type {Array<string>}
+         * @memberof BackupSettingsResponse
+         */
+        'databaseExcludeTableData': Array<string>;
+        /**
+         * 
+         * @type {number}
+         * @memberof BackupSettingsResponse
+         */
+        'filesKeepDeletedDays'?: number | null;
+        /**
+         * 
+         * @type {Array<string>}
+         * @memberof BackupSettingsResponse
+         */
+        'filesExclude': Array<string>;
+        /**
+         * 
+         * @type {Array<string>}
+         * @memberof BackupSettingsResponse
+         */
+        'filesOverwrite': Array<string>;
     }
     
         /**

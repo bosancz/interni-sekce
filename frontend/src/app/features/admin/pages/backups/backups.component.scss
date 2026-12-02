@@ -39,35 +39,32 @@
 	}
 }
 
-.bk-schedule {
-	display: flex;
-	flex-wrap: wrap;
+.bk-settings {
+	--label-width: 13rem;
+
+	bo-card-content {
+		padding: 0.25rem 0.5rem 0.5rem !important;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	code {
+		color: inherit;
+		word-break: break-word;
+	}
+}
+
+.bk-drive {
+	display: inline-flex;
 	align-items: center;
-	gap: 10px 24px;
-
-	.bk-plan {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-	}
-
-	.bk-drive {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		margin-inline-start: auto;
-		font-weight: 500;
-		text-decoration: none;
-
-		ion-icon {
-			color: inherit;
-		}
-	}
+	gap: 6px;
+	font-weight: 500;
+	text-decoration: none;
 
 	ion-icon {
-		flex: none;
-		font-size: 1.2em;
-		color: var(--bo-muted);
+		color: inherit;
 	}
 }
 
