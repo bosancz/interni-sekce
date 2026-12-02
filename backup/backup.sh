@@ -13,6 +13,7 @@ KEEP_DELETED_DAYS="${BACKUP_FILES_KEEP_DELETED_DAYS:-}"
 STATE_DIR="${BACKUP_STATE_DIR:-/var/lib/backup}"
 DATA_DIR="${DATA_DIR:-/data}"
 read -r -a EXCLUDE <<<"${BACKUP_EXCLUDE-/thumbs/** /thumbnails/** /members/*/profile_photo.jpg}"
+read -r -a OVERWRITE <<<"${BACKUP_OVERWRITE-metadata.json}"
 read -r -a EXCLUDE_TABLE_DATA <<<"${BACKUP_EXCLUDE_TABLE_DATA-photo_embeddings}"
 
 export RCLONE_CONFIG=""
@@ -88,10 +89,47 @@ record_rclone_progress() {
 		while IFS= read -r progress; do record_run_progress "${RUN_ID:-}" "$progress" || true; done
 }
 
+overwrite_files() {
+	local marker="$STATE_DIR/overwrite-synced" next names=() changed copy_log
+	[ "${#OVERWRITE[@]}" -gt 0 ] || return 0
+	next="$(mktemp "$STATE_DIR/overwrite-synced.XXXXXX")"
+	if [ ! -e "$marker" ]; then
+		mv "$next" "$marker"
+		return 0
+	fi
+
+	for name in "${OVERWRITE[@]}"; do names+=(${names:+-o} -name "$name"); done
+	changed="$(mktemp)"
+	find "$DATA_DIR" -type f \( "${names[@]}" \) -newer "$marker" -printf '%P\n' >"$changed"
+	if [ ! -s "$changed" ]; then
+		rm -f "$changed"
+		mv "$next" "$marker"
+		return 0
+	fi
+
+	log "Overwriting $(wc -l <"$changed") changed ${OVERWRITE[*]} in place"
+	copy_log="$(mktemp)"
+	if rclone copy "$DATA_DIR" "${REMOTE}soubory" --files-from "$changed" --no-traverse \
+		--tpslimit 5 --use-json-log -v 2>&1 | tee "$copy_log" | format_rclone_log; then
+		mv "$next" "$marker"
+	else
+		rm -f "$next"
+		warn "Changed ${OVERWRITE[*]} could not be overwritten in place, the sync moves the old versions to smazane"
+	fi
+	OVERWRITTEN="$(jq -R -s '[split("\n")[] | fromjson? | select(.level == "info" and (.msg | startswith("Copied")) and .object)] | length' "$copy_log")"
+	OVERWRITTEN_BYTES="$(jq -R -r 'fromjson? | select(.level == "info" and (.msg | startswith("Copied")) and .object) | .object' "$copy_log" |
+		while IFS= read -r object; do stat -c %s "$DATA_DIR/$object" 2>/dev/null || true; done |
+		awk '{ sum += $1 } END { printf "%.0f\n", sum }')"
+	rm -f "$changed" "$copy_log"
+}
+
 backup_files() {
-	log "Syncing $DATA_DIR"
 	local status=0 excludes=() rclone_log stats
 	for pattern in "${EXCLUDE[@]}"; do excludes+=(--exclude "$pattern"); done
+	OVERWRITTEN=0 OVERWRITTEN_BYTES=0
+	overwrite_files
+
+	log "Syncing $DATA_DIR"
 	rclone_log="$(mktemp)"
 	set +e
 	rclone sync "$DATA_DIR" "${REMOTE}soubory" \
@@ -106,9 +144,9 @@ backup_files() {
 	stats="$(jq -R -s -c '[split("\n")[] | fromjson? | select(.stats)] | last | .stats // {}' "$rclone_log")"
 	run_info bytes "$(jq -R -r 'fromjson? | select(.level == "info" and (.msg | startswith("Copied")) and .object) | .object' "$rclone_log" |
 		while IFS= read -r object; do stat -c %s "$DATA_DIR/$object" 2>/dev/null || true; done |
-		awk '{ sum += $1 } END { printf "%.0f\n", sum }')"
-	run_info files_checked "$(jq -r '.checks // empty' <<<"$stats")"
-	run_info files_transferred "$(jq -r '.transfers // empty' <<<"$stats")"
+		awk -v base="$OVERWRITTEN_BYTES" 'BEGIN { sum = base } { sum += $1 } END { printf "%.0f\n", sum }')"
+	run_info files_checked "$(jq -r --argjson overwritten "$OVERWRITTEN" '(.checks // empty) - $overwritten | if . < 0 then 0 else . end' <<<"$stats")"
+	run_info files_transferred "$(jq -r --argjson overwritten "$OVERWRITTEN" '(.transfers // 0) + $overwritten' <<<"$stats")"
 	run_info files_removed "$(jq -r '.renames // empty' <<<"$stats")"
 	if [ -n "${RUN_INFO:-}" ]; then
 		jq -R -r 'fromjson? | select(.level == "error") | .msg | rtrimstr("\n")' "$rclone_log" | awk '!seen[$0]++' | tail -n 5 >"$RUN_INFO.errors" || true
