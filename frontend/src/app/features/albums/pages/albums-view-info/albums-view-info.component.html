@@ -43,7 +43,10 @@
 		}
 	</div>
 
-	<bo-album-description [album]="album()" (update)="updateAlbum($event)" (change)="loadAlbum(album()!.id)" />
+	<div class="album-extras">
+		<bo-album-description [album]="album()" (update)="updateAlbum($event)" (change)="loadAlbum(album()!.id)" />
+		<bo-album-videos [album]="album()" />
+	</div>
 
 	<bo-album-gallery
 		[photos]="photos()"

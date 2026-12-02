@@ -1,0 +1,93 @@
+@if (!videos()?.length) {
+	@if (videos() && canAdd()) {
+		<ion-button fill="outline" color="medium" size="small" (click)="add()">
+			<ion-icon name="logo-youtube" slot="start"></ion-icon>
+			Přidat video
+		</ion-button>
+	}
+} @else {
+	<div class="section-header">
+		<h2>Videa</h2>
+		@if (canAdd()) {
+			<ion-button fill="clear" (click)="add()">
+				<ion-icon slot="start" name="add-outline"></ion-icon>
+				<span class="d-none d-lg-inline">Přidat video</span>
+			</ion-button>
+		}
+	</div>
+
+	<div class="videos">
+		@for (item of items(); track item.video.id) {
+			<figure class="video">
+				<div class="player">
+					<iframe
+						[src]="item.embedUrl"
+						[title]="item.video.caption || 'Video z YouTube'"
+						loading="lazy"
+						allow="
+							accelerometer;
+							autoplay;
+							clipboard-write;
+							encrypted-media;
+							gyroscope;
+							picture-in-picture;
+							web-share;
+						"
+						referrerpolicy="strict-origin-when-cross-origin"
+						allowfullscreen
+					></iframe>
+				</div>
+
+				<figcaption>
+					<div class="caption-row">
+						<p class="caption" [class.muted]="!item.video.caption">
+							{{ item.video.caption ? (item.video.caption | typography) : "Bez popisku" }}
+						</p>
+						<div class="actions">
+							<ion-button
+								fill="clear"
+								color="dark"
+								size="small"
+								[disabled]="!item.video._links.updateAlbumVideo.allowed"
+								[boTooltip]="
+									item.video._links.updateAlbumVideo.allowed ? 'Upravit video' : noPermissionText
+								"
+								(click)="edit(item.video)"
+							>
+								<ion-icon slot="icon-only" name="create-outline"></ion-icon>
+							</ion-button>
+							<ion-button
+								fill="clear"
+								color="dark"
+								size="small"
+								[disabled]="!item.video._links.deleteAlbumVideo.allowed"
+								[boTooltip]="
+									item.video._links.deleteAlbumVideo.allowed ? 'Odebrat video' : noPermissionText
+								"
+								(click)="delete(item.video)"
+							>
+								<ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+							</ion-button>
+						</div>
+					</div>
+
+					@if (item.video.members.length) {
+						<div class="members">
+							@for (member of item.video.members; track member.id) {
+								<a class="member" [routerLink]="['/databaze/clenove', member.id]">
+									<bo-avatar
+										class="member-avatar"
+										[photoUrl]="member | memberProfilePhotoUrl"
+										[initials]="member.nickname.slice(0, 1)"
+										[color]="member.groupId | group: 'color'"
+									/>
+									<span>{{ member.nickname }}</span>
+								</a>
+							}
+						</div>
+					}
+				</figcaption>
+			</figure>
+		}
+	</div>
+}

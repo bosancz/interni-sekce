@@ -120,6 +120,11 @@ export class MemberMergeService {
 			await this.mergeMembershipPayments(t, targetId, sourceId);
 			await this.mergeGroupMemberships(t, targetId, sourceId, fields.has(MemberMergeFields.groupId));
 			await this.mergeUser(t, targetId, sourceId, fields.has(MemberMergeFields.user));
+			await t.query(
+				`UPDATE album_videos_members SET member_id = $1 WHERE member_id = $2
+				AND NOT EXISTS (SELECT 1 FROM album_videos_members target WHERE target.member_id = $1 AND target.album_video_id = album_videos_members.album_video_id)`,
+				[targetId, sourceId],
+			);
 			await t.query(`UPDATE groups SET leader_id = $1 WHERE leader_id = $2`, [targetId, sourceId]);
 			await t.query(
 				`UPDATE board_members SET member_id = $1 WHERE member_id = $2 AND NOT EXISTS (SELECT 1 FROM board_members WHERE member_id = $1)`,

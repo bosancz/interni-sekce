@@ -1,0 +1,76 @@
+<bo-modal-layout>
+	<h4 slot="title">{{ video ? "Upravit video" : "Přidat video" }}</h4>
+
+	<div class="bm-body">
+		<label class="av-field">
+			<span class="av-label">Odkaz na YouTube</span>
+			<input
+				type="url"
+				class="av-input"
+				placeholder="https://youtu.be/…"
+				autocomplete="off"
+				[class.invalid]="urlInvalid()"
+				[value]="url()"
+				(input)="url.set($any($event.target).value)"
+			/>
+			@if (urlInvalid()) {
+				<span class="av-helper av-helper-error">Tohle nevypadá jako odkaz na video na YouTube.</span>
+			} @else {
+				<span class="av-helper">Odkaz zkopíruješ na YouTube přes Sdílet.</span>
+			}
+		</label>
+
+		@if (thumbnailUrl(); as thumbnail) {
+			<div class="av-preview">
+				<img [src]="thumbnail" alt="Náhled videa" />
+				<ion-icon name="logo-youtube"></ion-icon>
+			</div>
+		}
+
+		<label class="av-field">
+			<span class="av-label">Popisek</span>
+			<textarea
+				class="av-input"
+				rows="2"
+				placeholder="Co je ve videu…"
+				[value]="caption()"
+				(input)="caption.set($any($event.target).value)"
+			></textarea>
+		</label>
+
+		<div class="av-field">
+			<span class="av-label">Kdo je ve videu</span>
+			<div class="av-members">
+				@for (member of members(); track member.id) {
+					<span class="av-member">
+						<bo-avatar
+							class="av-avatar"
+							[photoUrl]="member | memberProfilePhotoUrl"
+							[initials]="member.nickname.slice(0, 1)"
+							[color]="member.groupId | group: 'color'"
+						/>
+						<span>{{ member.nickname }}</span>
+						<button type="button" title="Odebrat" (click)="removeMember(member)">
+							<ion-icon name="close-outline"></ion-icon>
+						</button>
+					</span>
+				}
+				<button type="button" class="av-add" (click)="selectMembers()">
+					<ion-icon name="add-outline"></ion-icon>
+					<span>{{ members().length ? "Upravit lidi" : "Vybrat lidi" }}</span>
+				</button>
+			</div>
+		</div>
+
+		@if (error(); as errorText) {
+			<p class="av-error">{{ errorText }}</p>
+		}
+	</div>
+
+	<div slot="buttons" class="bm-buttons">
+		<button type="button" class="bm-btn-ghost" (click)="close.emit()">Zrušit</button>
+		<button type="button" class="bm-btn-primary" [disabled]="saving() || urlInvalid()" (click)="save()">
+			{{ video ? "Uložit" : "Přidat" }}
+		</button>
+	</div>
+</bo-modal-layout>

@@ -83,3 +83,14 @@
 .title-photo-change:focus-visible {
 	opacity: 1;
 }
+
+.album-extras {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 0.5rem;
+	margin-top: 1.5rem;
+
+	&:empty {
+		display: none;
+	}
+}

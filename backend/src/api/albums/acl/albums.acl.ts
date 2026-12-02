@@ -1,5 +1,6 @@
 import { Permission } from "src/access-control/schema/route-acl";
 import { RootResponse } from "src/api/root/dto/root-response";
+import { AlbumVideoResponse } from "../dto/album-video.dto";
 import { AlbumResponse } from "../dto/album.dto";
 import { PhotoResponse } from "../dto/photo.dto";
 
@@ -158,4 +159,35 @@ export const AlbumFaceReviewPermission = new Permission({
 	allowed: {
 		vedouci: true,
 	},
+});
+
+export const AlbumVideosListPermission = new Permission({
+	linkTo: AlbumResponse,
+	contains: AlbumVideoResponse,
+	params: { albumId: "id" },
+
+	allowed: {
+		vedouci: true,
+	},
+});
+
+export const AlbumVideoCreatePermission = new Permission({
+	linkTo: AlbumResponse,
+	params: { albumId: "id" },
+	inherit: AlbumEditPermission,
+});
+
+export const AlbumVideoEditPermission = new Permission({
+	linkTo: AlbumVideoResponse,
+	params: { albumId: "albumId", videoId: "id" },
+
+	allowed: {
+		vedouci: true,
+	},
+});
+
+export const AlbumVideoDeletePermission = new Permission({
+	linkTo: AlbumVideoResponse,
+	params: { albumId: "albumId", videoId: "id" },
+	inherit: AlbumVideoEditPermission,
 });

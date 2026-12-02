@@ -13,11 +13,13 @@ import { FixPhotoDimensionsCommand } from "./commands/fix-photo-dimensions.comma
 import { MembersProfilePhotosCommand } from "./commands/members-profile-photos.command";
 import { PhotosExifCommand } from "./commands/photos-exif.command";
 import { WriteAlbumsMetadataCommand } from "./commands/write-album-metadata.command";
+import { AlbumVideo } from "./entities/album-video.entity";
 import { Album } from "./entities/album.entity";
 import { PhotoCategory } from "./entities/photo-category.entity";
 import { PhotoEmbedding } from "./entities/photo-embedding.entity";
 import { PhotoFace } from "./entities/photo-face.entity";
 import { Photo } from "./entities/photo.entity";
+import { AlbumVideosRepository } from "./repositories/album-videos.repository";
 import { AlbumsRepository } from "./repositories/albums.repository";
 import { PhotosRepository } from "./repositories/photos.repository";
 import { AlbumsMetadataService } from "./services/albums-metadata.service";
@@ -33,7 +35,7 @@ import { PhotosMaintenanceService } from "./services/photos-maintenance.service"
 
 @Module({
 	imports: [
-		TypeOrmModule.forFeature([Album, Photo, PhotoFace, PhotoEmbedding, PhotoCategory, Member]),
+		TypeOrmModule.forFeature([Album, AlbumVideo, Photo, PhotoFace, PhotoEmbedding, PhotoCategory, Member]),
 		FilesModule,
 		NotificationsModelModule,
 		SettingsModelModule,
@@ -41,6 +43,7 @@ import { PhotosMaintenanceService } from "./services/photos-maintenance.service"
 	],
 	providers: [
 		AlbumsRepository,
+		AlbumVideosRepository,
 		AlbumsMetadataService,
 		PhotoCategoriesService,
 		PhotoEmbeddingsService,
@@ -62,6 +65,7 @@ import { PhotosMaintenanceService } from "./services/photos-maintenance.service"
 	],
 	exports: [
 		AlbumsRepository,
+		AlbumVideosRepository,
 		PhotosRepository,
 		PhotosFilesService,
 		PhotoCategoriesService,
