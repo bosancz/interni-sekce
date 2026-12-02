@@ -18,31 +18,101 @@
 				</div>
 			}
 
-			<div class="bk-schedule">
-				<div class="bk-plan">
-					<ion-icon name="calendar-outline"></ion-icon>
+			<bo-card class="bo-info-card bk-settings">
+				<bo-card-header><bo-card-title>Nastavení</bo-card-title></bo-card-header>
+				<bo-card-content>
 					@if (b.schedule; as schedule) {
-						@if (schedule.cron) {
-							<span>
-								Plán <code>{{ schedule.cron }}</code>
-								@if (schedule.nextRunAt) {
-									· příští záloha <strong>{{ schedule.nextRunAt | date: "d. M. y H:mm" }}</strong>
-								}
-							</span>
+						<bo-item label="Plán">
+							@if (schedule.cron) {
+								<p>
+									<code>{{ schedule.cron }}</code>
+									@if (schedule.timezone) {
+										<span class="muted"> ({{ schedule.timezone }})</span>
+									}
+									@if (schedule.nextRunAt) {
+										<br />příští záloha
+										<strong>{{ schedule.nextRunAt | date: "d. M. y H:mm" }}</strong>
+									}
+								</p>
+							} @else {
+								<p>Plánované zálohy jsou vypnuté. Spustit se dají jen ručně na serveru.</p>
+							}
+						</bo-item>
+						@if (schedule.settings; as settings) {
+							<bo-item label="Denní zálohy databáze">
+								<p>
+									{{ keep(settings.databaseKeepDays, "days") }}
+									<span class="muted"> · <code>databaze/denni/</code></span>
+								</p>
+							</bo-item>
+							<bo-item label="Měsíční zálohy databáze">
+								<p>
+									{{ keep(settings.databaseKeepMonths, "months") }}
+									<span class="muted"> · <code>databaze/mesicni/</code>, první záloha v měsíci</span>
+								</p>
+							</bo-item>
+							<bo-item label="Bez dat tabulek">
+								<p>
+									@for (table of settings.databaseExcludeTableData; track table) {
+										<code>{{ table }}</code
+										>{{ $last ? "" : ", " }}
+									} @empty {
+										<span class="muted">Zálohují se všechny tabulky.</span>
+									}
+								</p>
+							</bo-item>
+							<bo-item label="Smazané soubory">
+								<p>
+									{{ keep(settings.filesKeepDeletedDays, "days") }}
+									<span class="muted">
+										· smazané a přepsané soubory ve složce <code>smazane/</code
+										>{{ settings.filesKeepDeletedDays != null ? ", pak v koši Disku" : "" }}
+									</span>
+								</p>
+							</bo-item>
+							@if (settings.filesOverwrite.length) {
+								<bo-item label="Přepisované na místě">
+									<p>
+										@for (name of settings.filesOverwrite; track name) {
+											<code>{{ name }}</code
+											>{{ $last ? "" : ", " }}
+										}
+										<span class="muted"> · změněné se do <code>smazane/</code> nepřesouvají</span>
+									</p>
+								</bo-item>
+							}
+							<bo-item label="Nezálohované soubory">
+								<p>
+									@for (pattern of settings.filesExclude; track pattern) {
+										<code>{{ pattern }}</code
+										>{{ $last ? "" : ", " }}
+									} @empty {
+										<span class="muted">Zálohují se všechny soubory.</span>
+									}
+								</p>
+							</bo-item>
 						} @else {
-							<span>Plánované zálohy jsou vypnuté. Spustit se dají jen ručně na serveru.</span>
+							<bo-item label="Uchování">
+								<p class="muted">Zálohování svoje nastavení zatím neposlalo.</p>
+							</bo-item>
 						}
 					} @else {
-						<span class="muted">Zálohování se zatím neozvalo.</span>
+						<bo-item label="Plán">
+							<p class="muted">Zálohování se zatím neozvalo.</p>
+						</bo-item>
 					}
-				</div>
-				@if (b.driveFolderUrl) {
-					<a class="bk-drive" [href]="b.driveFolderUrl" target="_blank" rel="noopener">
-						<ion-icon name="logo-google"></ion-icon>
-						Otevřít v Google Disku
-					</a>
-				}
-			</div>
+					@if (b.driveFolderUrl) {
+						<bo-item label="Úložiště">
+							<p>
+								<a class="bk-drive" [href]="b.driveFolderUrl" target="_blank" rel="noopener">
+									<ion-icon name="logo-google"></ion-icon>
+									Otevřít v Google Disku
+								</a>
+							</p>
+						</bo-item>
+					}
+				</bo-card-content>
+			</bo-card>
 
 			<bo-card class="bk-history">
 				<bo-card-header>

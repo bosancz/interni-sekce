@@ -10,7 +10,7 @@ import {
 	IonSkeletonText,
 } from "@ionic/angular/standalone";
 import { addIcons } from "ionicons";
-import { calendarOutline, logoGoogle, refreshOutline, timeOutline, warningOutline } from "ionicons/icons";
+import { logoGoogle, refreshOutline, timeOutline, warningOutline } from "ionicons/icons";
 import { ApiService } from "src/app/core/services/api.service";
 import { PlatformService } from "src/app/core/services/platform.service";
 import { ToastService } from "src/app/core/services/toast.service";
@@ -21,6 +21,7 @@ import { CardContentComponent } from "src/app/shared/components/card-content/car
 import { CardHeaderComponent } from "src/app/shared/components/card-header/card-header.component";
 import { CardTitleComponent } from "src/app/shared/components/card-title/card-title.component";
 import { CardComponent } from "src/app/shared/components/card/card.component";
+import { ItemComponent } from "src/app/shared/components/item/item.component";
 import { PageContentComponent } from "src/app/shared/components/page-content/page-content.component";
 import { PageHeaderComponent } from "src/app/shared/components/page-header/page-header.component";
 import { TooltipDirective } from "src/app/shared/directives/tooltip.directive";
@@ -60,6 +61,7 @@ const TYPE_LABELS: Record<SDK.BackupRunTypesEnum, string> = {
 		AdminTableComponent,
 		AdminTableColumnComponent,
 		AdminTableCellDirective,
+		ItemComponent,
 	],
 })
 export class BackupsComponent implements OnInit {
@@ -79,7 +81,6 @@ export class BackupsComponent implements OnInit {
 		private platformService: PlatformService,
 	) {
 		addIcons({
-			calendarOutline,
 			logoGoogle,
 			refreshOutline,
 			timeOutline,
@@ -165,6 +166,15 @@ export class BackupsComponent implements OnInit {
 		if (count === 1) return "1 soubor";
 		if (count >= 2 && count <= 4) return `${count} soubory`;
 		return `${count.toLocaleString("cs-CZ")} souborů`;
+	}
+
+	keep(value: number | null | undefined, unit: "days" | "months") {
+		if (value == null) return "Nic se nemaže";
+		const one = unit === "days" ? "den" : "měsíc";
+		const few = unit === "days" ? "dny" : "měsíce";
+		const many = unit === "days" ? "dní" : "měsíců";
+		const word = value === 1 ? one : value >= 2 && value <= 4 ? few : many;
+		return `${this.count(value)} ${word}`;
 	}
 
 	count(value: number) {

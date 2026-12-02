@@ -34,10 +34,20 @@ export class BackupRunResponse {
 	@ApiPropertyOptional({ type: "string", nullable: true }) warnings!: string | null;
 }
 
+export class BackupSettingsResponse {
+	@ApiPropertyOptional({ type: "number", nullable: true }) databaseKeepDays!: number | null;
+	@ApiPropertyOptional({ type: "number", nullable: true }) databaseKeepMonths!: number | null;
+	@ApiProperty({ type: "string", isArray: true }) databaseExcludeTableData!: string[];
+	@ApiPropertyOptional({ type: "number", nullable: true }) filesKeepDeletedDays!: number | null;
+	@ApiProperty({ type: "string", isArray: true }) filesExclude!: string[];
+	@ApiProperty({ type: "string", isArray: true }) filesOverwrite!: string[];
+}
+
 export class BackupScheduleResponse {
 	@ApiPropertyOptional({ type: "string", nullable: true }) cron!: string | null;
 	@ApiPropertyOptional({ type: "string", nullable: true }) timezone!: string | null;
 	@ApiPropertyOptional({ type: "string", nullable: true }) nextRunAt!: Date | null;
+	@ApiPropertyOptional({ type: BackupSettingsResponse, nullable: true }) settings!: BackupSettingsResponse | null;
 	@ApiProperty() updatedAt!: Date;
 }
 

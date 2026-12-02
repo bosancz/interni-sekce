@@ -62,16 +62,33 @@ WHERE status = 'running';
 SQL
 }
 
+BACKUP_DEFAULT_EXCLUDE="/thumbs/** /thumbnails/** /members/*/profile_photo.jpg"
+BACKUP_DEFAULT_OVERWRITE="metadata.json"
+BACKUP_DEFAULT_EXCLUDE_TABLE_DATA="photo_embeddings"
+
 record_schedule() {
 	local next=""
 	[ -n "${3:-}" ] && next="$(date -d "@$3" --iso-8601=seconds)"
-	status_sql -v cron="$1" -v timezone="$2" -v next="$next" <<'SQL' >/dev/null
-INSERT INTO :"schema".backup_schedule (id, cron, timezone, next_run_at, updated_at)
-VALUES (1, NULLIF(:'cron', ''), NULLIF(:'timezone', ''), NULLIF(:'next', '')::timestamptz, now())
+	status_sql -v cron="$1" -v timezone="$2" -v next="$next" \
+		-v db_keep_days="${BACKUP_DB_KEEP_DAYS:-}" -v db_keep_months="${BACKUP_DB_KEEP_MONTHS:-}" \
+		-v files_keep_deleted_days="${BACKUP_FILES_KEEP_DELETED_DAYS:-}" \
+		-v exclude_table_data="${BACKUP_EXCLUDE_TABLE_DATA-$BACKUP_DEFAULT_EXCLUDE_TABLE_DATA}" \
+		-v exclude="${BACKUP_EXCLUDE-$BACKUP_DEFAULT_EXCLUDE}" \
+		-v overwrite="${BACKUP_OVERWRITE-$BACKUP_DEFAULT_OVERWRITE}" <<'SQL' >/dev/null
+INSERT INTO :"schema".backup_schedule (id, cron, timezone, next_run_at, settings, updated_at)
+VALUES (1, NULLIF(:'cron', ''), NULLIF(:'timezone', ''), NULLIF(:'next', '')::timestamptz, jsonb_build_object(
+	'databaseKeepDays', NULLIF(:'db_keep_days', '')::int,
+	'databaseKeepMonths', NULLIF(:'db_keep_months', '')::int,
+	'databaseExcludeTableData', to_jsonb(COALESCE(regexp_split_to_array(NULLIF(trim(:'exclude_table_data'), ''), '\s+'), '{}')),
+	'filesKeepDeletedDays', NULLIF(:'files_keep_deleted_days', '')::int,
+	'filesExclude', to_jsonb(COALESCE(regexp_split_to_array(NULLIF(trim(:'exclude'), ''), '\s+'), '{}')),
+	'filesOverwrite', to_jsonb(COALESCE(regexp_split_to_array(NULLIF(trim(:'overwrite'), ''), '\s+'), '{}'))
+), now())
 ON CONFLICT (id) DO UPDATE SET
 	cron = EXCLUDED.cron,
 	timezone = EXCLUDED.timezone,
 	next_run_at = EXCLUDED.next_run_at,
+	settings = EXCLUDED.settings,
 	updated_at = EXCLUDED.updated_at;
 SQL
 }
