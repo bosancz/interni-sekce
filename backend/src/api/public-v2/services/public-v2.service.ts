@@ -1,3 +1,5 @@
+import { AlbumVideosRepository } from "src/models/albums/repositories/album-videos.repository";
+import { getYoutubeEmbedUrl, getYoutubeVideoUrl } from "src/models/albums/helpers/youtube";
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { join } from "path";
 import { Config } from "src/config";
@@ -24,6 +26,7 @@ export class PublicV2Service {
 		private readonly dataSource: DataSource,
 		private readonly events: EventsRepository,
 		private readonly albums: AlbumsRepository,
+		private readonly albumVideos: AlbumVideosRepository,
 		private readonly photos: PhotosRepository,
 		private readonly photosFiles: PhotosFilesService,
 		private readonly files: FilesService,
@@ -186,10 +189,11 @@ export class PublicV2Service {
 
 	async getAlbum(albumId: number) {
 		const album = await this.getPublicAlbum(albumId);
-		const [coverPhotos, event, groups] = await Promise.all([
+		const [coverPhotos, event, groups, videos] = await Promise.all([
 			this.photos.getCoverPhotosByAlbums([album.id]),
 			album.eventId ? this.events.getPublicEvent(album.eventId) : null,
 			this.groups.getGroups(),
+			this.albumVideos.getVideos(album.id, { members: false }),
 		]);
 
 		return {
@@ -217,6 +221,13 @@ export class PublicV2Service {
 						waterKm: event.waterKm,
 					}
 				: null,
+			videos: videos.map((video) => ({
+				id: video.id,
+				youtubeId: video.youtubeId,
+				caption: video.caption,
+				url: getYoutubeVideoUrl(video.youtubeId),
+				embedUrl: getYoutubeEmbedUrl(video.youtubeId),
+			})),
 			downloadUrl: `${this.baseUrl}/albums/${album.id}/download`,
 		};
 	}

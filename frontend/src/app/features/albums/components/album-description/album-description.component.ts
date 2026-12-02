@@ -1,6 +1,6 @@
 import { DatePipe } from "@angular/common";
 import { Component, computed, input, output, signal } from "@angular/core";
-import { IonButton, IonIcon, IonSkeletonText } from "@ionic/angular/standalone";
+import { IonButton, IonIcon } from "@ionic/angular/standalone";
 import { addIcons } from "ionicons";
 import { cloudUploadOutline, createOutline, documentTextOutline, trashOutline } from "ionicons/icons";
 import { ApiService } from "src/app/core/services/api.service";
@@ -19,14 +19,13 @@ const CHRONICLE_MAX_SIZE = 50 * 1024 * 1024;
 	selector: "bo-album-description",
 	templateUrl: "./album-description.component.html",
 	styleUrl: "./album-description.component.scss",
-	imports: [IonButton, IonIcon, IonSkeletonText, DatePipe, MarkdownPipe, PrettyBytesPipe, TooltipDirective],
+	host: { "[class.compact]": "!album() || empty()" },
+	imports: [IonButton, IonIcon, DatePipe, MarkdownPipe, PrettyBytesPipe, TooltipDirective],
 })
 export class AlbumDescriptionComponent {
 	album = input<SDK.AlbumResponseWithLinks | undefined>(undefined);
 	update = output<SDK.AlbumUpdateBody>();
 	change = output<void>();
-
-	readonly noPermissionText = "K tomuto albu nemáš oprávnění.";
 
 	uploading = signal(false);
 	deleting = signal(false);

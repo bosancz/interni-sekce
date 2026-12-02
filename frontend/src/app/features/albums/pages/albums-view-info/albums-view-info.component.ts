@@ -40,6 +40,7 @@ import { Config } from "src/config";
 import { SDK } from "src/sdk";
 import { AlbumDescriptionComponent } from "../../components/album-description/album-description.component";
 import { AlbumGalleryComponent } from "../../components/album-gallery/album-gallery.component";
+import { AlbumVideosComponent } from "../../components/album-videos/album-videos.component";
 import { AlbumInfoComponent } from "../../components/album-info/album-info.component";
 import { AlbumFaceReviewModalComponent } from "../../components/album-face-review-modal/album-face-review-modal.component";
 import { AlbumTitlePhotoModalComponent } from "../../components/album-title-photo-modal/album-title-photo-modal.component";
@@ -66,6 +67,7 @@ const TITLE_PHOTO_ASPECT_RATIO = 7 / 5;
 		IonButton,
 		IonIcon,
 		AlbumDescriptionComponent,
+		AlbumVideosComponent,
 	],
 })
 export class AlbumsViewInfoComponent implements OnInit, AfterViewInit, OnDestroy, ViewWillLeave {

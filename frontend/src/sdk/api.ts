@@ -546,6 +546,18 @@ export namespace SDK {
          * @type {AcLink}
          * @memberof AlbumResponseLinks
          */
+        'listAlbumVideos': AcLink;
+        /**
+         * 
+         * @type {AcLink}
+         * @memberof AlbumResponseLinks
+         */
+        'createAlbumVideo': AcLink;
+        /**
+         * 
+         * @type {AcLink}
+         * @memberof AlbumResponseLinks
+         */
         'getAlbum': AcLink;
         /**
          * 
@@ -813,6 +825,146 @@ export namespace SDK {
          * @memberof AlbumUpdateBody
          */
         'eventId'?: number | null;
+    }
+    
+        /**
+     * 
+     * @export
+     * @interface AlbumVideoCreateBody
+     */
+    export interface AlbumVideoCreateBody {
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoCreateBody
+         */
+        'url': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoCreateBody
+         */
+        'caption'?: string | null;
+        /**
+         * 
+         * @type {Array<number>}
+         * @memberof AlbumVideoCreateBody
+         */
+        'memberIds'?: Array<number>;
+    }
+    
+        /**
+     * 
+     * @export
+     * @interface AlbumVideoResponseLinks
+     */
+    export interface AlbumVideoResponseLinks {
+        /**
+         * 
+         * @type {AcLink}
+         * @memberof AlbumVideoResponseLinks
+         */
+        'updateAlbumVideo': AcLink;
+        /**
+         * 
+         * @type {AcLink}
+         * @memberof AlbumVideoResponseLinks
+         */
+        'deleteAlbumVideo': AcLink;
+    }
+    
+        /**
+     * 
+     * @export
+     * @interface AlbumVideoResponseWithLinks
+     */
+    export interface AlbumVideoResponseWithLinks {
+        /**
+         * 
+         * @type {number}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'id': number;
+        /**
+         * 
+         * @type {number}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'albumId': number;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'youtubeId': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'url': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'embedUrl': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'caption': string | null;
+        /**
+         * 
+         * @type {number}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'createdById': number | null;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'createdAt': string;
+        /**
+         * 
+         * @type {Array<MemberResponse>}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        'members': Array<MemberResponse>;
+        /**
+         * 
+         * @type {AlbumVideoResponseLinks}
+         * @memberof AlbumVideoResponseWithLinks
+         */
+        '_links': AlbumVideoResponseLinks;
+    }
+    
+        /**
+     * 
+     * @export
+     * @interface AlbumVideoUpdateBody
+     */
+    export interface AlbumVideoUpdateBody {
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoUpdateBody
+         */
+        'url'?: string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AlbumVideoUpdateBody
+         */
+        'caption'?: string | null;
+        /**
+         * 
+         * @type {Array<number>}
+         * @memberof AlbumVideoUpdateBody
+         */
+        'memberIds'?: Array<number>;
     }
     
         /**
@@ -19727,6 +19879,14 @@ export namespace SDK {
     
     
     
+    
+    
+    
+    
+    
+    
+    
+    
     /**
      * Query parameters for getAlbumFaceForReview operation in PhotoGalleryApi.
      * @export
@@ -19773,6 +19933,10 @@ export namespace SDK {
          */
         faceId?: number
     }
+    
+    
+    
+    
     
     
     
@@ -19876,6 +20040,10 @@ export namespace SDK {
          */
         year?: Array<number>
     }
+    
+    
+    
+    
     
     
     
@@ -20084,6 +20252,59 @@ export namespace SDK {
         /**
          * 
     
+         * @param {number} albumId 
+         * @param {AxiosRequestConfig} [options] Override http request option.
+         * @throws {RequiredError}
+         * @memberof PhotoGalleryApi
+         */
+        
+        public async createAlbumVideo(
+            albumId: number,
+            body: AlbumVideoCreateBody,
+            options: AxiosRequestConfig = {}
+        ) {
+    
+            // verify required parameter 'albumId' is not null or undefined
+            assertParamExists('createAlbumVideo', 'albumId', albumId)
+            assertParamExists('createAlbumVideo', 'albumVideoCreateBody', body)
+            
+            // verify required parameter 'albumVideoCreateBody' is not null or undefined
+            assertParamExists('createAlbumVideo', 'albumId', albumId)
+            assertParamExists('createAlbumVideo', 'albumVideoCreateBody', body)
+            
+            const localVarPath = `/api/albums/{albumId}/videos`
+                .replace(`{${"albumId"}}`, encodeURIComponent(String(albumId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const requestUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (this.configuration) {
+                baseOptions = this.configuration.baseOptions;
+            }
+    
+            const axiosRequestConfig: AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options};
+            const requestHeaderParameter = {} as any;
+            const requestQueryParameter = {} as any;
+    
+            // authentication cookieAuth required
+    
+    
+    
+            requestHeaderParameter['Content-Type'] = 'application/json';
+    
+            setSearchParams(requestUrlObj, requestQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            axiosRequestConfig.headers = {...requestHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            axiosRequestConfig.data = serializeDataIfNeeded(body, axiosRequestConfig, this.configuration)
+    
+            axiosRequestConfig["url"] = toPathString(requestUrlObj);
+            axiosRequestConfig["baseURL"] = this.configuration.basePath;
+            
+            return this.axios.request<AlbumVideoResponseWithLinks>(axiosRequestConfig);
+        }
+    
+        /**
+         * 
+    
          * @param {AxiosRequestConfig} [options] Override http request option.
          * @throws {RequiredError}
          * @memberof PhotoGalleryApi
@@ -20253,6 +20474,58 @@ export namespace SDK {
             
             const localVarPath = `/api/albums/{albumId}/permanent`
                 .replace(`{${"albumId"}}`, encodeURIComponent(String(albumId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const requestUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (this.configuration) {
+                baseOptions = this.configuration.baseOptions;
+            }
+    
+            const axiosRequestConfig: AxiosRequestConfig = { method: 'DELETE', ...baseOptions, ...options};
+            const requestHeaderParameter = {} as any;
+            const requestQueryParameter = {} as any;
+    
+            // authentication cookieAuth required
+    
+    
+    
+            setSearchParams(requestUrlObj, requestQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            axiosRequestConfig.headers = {...requestHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+    
+            axiosRequestConfig["url"] = toPathString(requestUrlObj);
+            axiosRequestConfig["baseURL"] = this.configuration.basePath;
+            
+            return this.axios.request<void>(axiosRequestConfig);
+        }
+    
+        /**
+         * 
+    
+         * @param {number} albumId 
+         * @param {number} videoId 
+         * @param {AxiosRequestConfig} [options] Override http request option.
+         * @throws {RequiredError}
+         * @memberof PhotoGalleryApi
+         */
+        
+        public async deleteAlbumVideo(
+            albumId: number,
+            videoId: number,
+            options: AxiosRequestConfig = {}
+        ) {
+    
+            // verify required parameter 'albumId' is not null or undefined
+            assertParamExists('deleteAlbumVideo', 'albumId', albumId)
+            assertParamExists('deleteAlbumVideo', 'videoId', videoId)
+            
+            // verify required parameter 'videoId' is not null or undefined
+            assertParamExists('deleteAlbumVideo', 'albumId', albumId)
+            assertParamExists('deleteAlbumVideo', 'videoId', videoId)
+            
+            const localVarPath = `/api/albums/{albumId}/videos/{videoId}`
+                .replace(`{${"albumId"}}`, encodeURIComponent(String(albumId)))
+                .replace(`{${"videoId"}}`, encodeURIComponent(String(videoId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const requestUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -20970,6 +21243,50 @@ export namespace SDK {
             axiosRequestConfig["baseURL"] = this.configuration.basePath;
             
             return this.axios.request<void>(axiosRequestConfig);
+        }
+    
+        /**
+         * 
+    
+         * @param {number} albumId 
+         * @param {AxiosRequestConfig} [options] Override http request option.
+         * @throws {RequiredError}
+         * @memberof PhotoGalleryApi
+         */
+        
+        public async listAlbumVideos(
+            albumId: number,
+            options: AxiosRequestConfig = {}
+        ) {
+    
+            // verify required parameter 'albumId' is not null or undefined
+            assertParamExists('listAlbumVideos', 'albumId', albumId)
+            
+            const localVarPath = `/api/albums/{albumId}/videos`
+                .replace(`{${"albumId"}}`, encodeURIComponent(String(albumId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const requestUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (this.configuration) {
+                baseOptions = this.configuration.baseOptions;
+            }
+    
+            const axiosRequestConfig: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options};
+            const requestHeaderParameter = {} as any;
+            const requestQueryParameter = {} as any;
+    
+            // authentication cookieAuth required
+    
+    
+    
+            setSearchParams(requestUrlObj, requestQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            axiosRequestConfig.headers = {...requestHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+    
+            axiosRequestConfig["url"] = toPathString(requestUrlObj);
+            axiosRequestConfig["baseURL"] = this.configuration.basePath;
+            
+            return this.axios.request<Array<AlbumVideoResponseWithLinks>>(axiosRequestConfig);
         }
     
         /**
@@ -21732,6 +22049,69 @@ export namespace SDK {
             axiosRequestConfig["baseURL"] = this.configuration.basePath;
             
             return this.axios.request<void>(axiosRequestConfig);
+        }
+    
+        /**
+         * 
+    
+         * @param {number} albumId 
+         * @param {number} videoId 
+         * @param {AxiosRequestConfig} [options] Override http request option.
+         * @throws {RequiredError}
+         * @memberof PhotoGalleryApi
+         */
+        
+        public async updateAlbumVideo(
+            albumId: number,
+            videoId: number,
+            body: AlbumVideoUpdateBody,
+            options: AxiosRequestConfig = {}
+        ) {
+    
+            // verify required parameter 'albumId' is not null or undefined
+            assertParamExists('updateAlbumVideo', 'albumId', albumId)
+            assertParamExists('updateAlbumVideo', 'videoId', videoId)
+            assertParamExists('updateAlbumVideo', 'albumVideoUpdateBody', body)
+            
+            // verify required parameter 'videoId' is not null or undefined
+            assertParamExists('updateAlbumVideo', 'albumId', albumId)
+            assertParamExists('updateAlbumVideo', 'videoId', videoId)
+            assertParamExists('updateAlbumVideo', 'albumVideoUpdateBody', body)
+            
+            // verify required parameter 'albumVideoUpdateBody' is not null or undefined
+            assertParamExists('updateAlbumVideo', 'albumId', albumId)
+            assertParamExists('updateAlbumVideo', 'videoId', videoId)
+            assertParamExists('updateAlbumVideo', 'albumVideoUpdateBody', body)
+            
+            const localVarPath = `/api/albums/{albumId}/videos/{videoId}`
+                .replace(`{${"albumId"}}`, encodeURIComponent(String(albumId)))
+                .replace(`{${"videoId"}}`, encodeURIComponent(String(videoId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const requestUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (this.configuration) {
+                baseOptions = this.configuration.baseOptions;
+            }
+    
+            const axiosRequestConfig: AxiosRequestConfig = { method: 'PATCH', ...baseOptions, ...options};
+            const requestHeaderParameter = {} as any;
+            const requestQueryParameter = {} as any;
+    
+            // authentication cookieAuth required
+    
+    
+    
+            requestHeaderParameter['Content-Type'] = 'application/json';
+    
+            setSearchParams(requestUrlObj, requestQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            axiosRequestConfig.headers = {...requestHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            axiosRequestConfig.data = serializeDataIfNeeded(body, axiosRequestConfig, this.configuration)
+    
+            axiosRequestConfig["url"] = toPathString(requestUrlObj);
+            axiosRequestConfig["baseURL"] = this.configuration.basePath;
+            
+            return this.axios.request<AlbumVideoResponseWithLinks>(axiosRequestConfig);
         }
     
         /**
