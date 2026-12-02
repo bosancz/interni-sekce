@@ -38,10 +38,6 @@
 	display: inline-block;
 }
 
-.select-all {
-	cursor: pointer;
-}
-
 :host.disabled,
 :host.readonly {
 	.group-badge {
@@ -64,11 +60,6 @@
 	.group-badges .group-badge {
 		background-color: #ccc !important;
 	}
-}
-
-ion-checkbox {
-	width: auto;
-	--size: 18px;
 }
 
 .group-badge.inactive-group {

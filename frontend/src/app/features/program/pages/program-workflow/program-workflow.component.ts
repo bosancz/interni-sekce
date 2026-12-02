@@ -142,7 +142,11 @@ export class ProgramWorkflowComponent implements OnInit {
 	}
 
 	async createEvent() {
-		const data = await this.modalService.componentModal(EventCreateModalComponent);
+		const data = await this.modalService.componentModal(
+			EventCreateModalComponent,
+			{},
+			{ cssClass: "dialog-brand" },
+		);
 		if (!data) return;
 
 		const event = await this.api.EventsApi.createEvent(data).then((res: any) => res.data);

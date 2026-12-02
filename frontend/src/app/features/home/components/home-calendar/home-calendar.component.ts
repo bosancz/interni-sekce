@@ -255,12 +255,16 @@ export class HomeCalendarComponent implements OnInit, OnDestroy {
 	}
 
 	async createEvent(dates?: [DateTime, DateTime]) {
-		const eventData = await this.modalService.componentModal(EventCreateModalComponent, {
-			data: {
-				dateFrom: dates?.[0].toISODate() ?? undefined,
-				dateTill: dates?.[1].toISODate() ?? undefined,
+		const eventData = await this.modalService.componentModal(
+			EventCreateModalComponent,
+			{
+				data: {
+					dateFrom: dates?.[0].toISODate() ?? undefined,
+					dateTill: dates?.[1].toISODate() ?? undefined,
+				},
 			},
-		});
+			{ cssClass: "dialog-brand" },
+		);
 
 		if (!eventData) return;
 
