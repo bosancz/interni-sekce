@@ -884,9 +884,6 @@ export class TreasurerListComponent implements OnInit, ViewWillEnter, ViewWillLe
 
 	private async loadGroups() {
 		const groups = await this.api.MembersApi.listGroups().then((res) => res.data);
-		groups.sort((a, b) =>
-			(a.name ?? a.shortName).localeCompare(b.name ?? b.shortName, undefined, { numeric: true }),
-		);
 		this.groups.set(groups);
 	}
 }

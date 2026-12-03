@@ -205,7 +205,7 @@ export class EventsProgramExportService {
 			leaders: this.leaderNames(event),
 			groups: (event.groups ?? [])
 				.map((group) => ({ shortName: group.shortName, color: group.color || "#6b7185" }))
-				.sort((a, b) => a.shortName.localeCompare(b.shortName, "cs")),
+				.sort((a, b) => a.shortName.localeCompare(b.shortName, "cs", { numeric: true })),
 			status,
 			statusClass: event.status,
 			cancelled: event.status === EventStates.cancelled,
