@@ -32,9 +32,6 @@ export class GroupsDeletedComponent implements ViewWillEnter {
 
 	private async loadGroups() {
 		const groups = await this.api.MembersApi.listGroups({ includeDeleted: true }).then((res) => res.data);
-		groups.sort((a, b) =>
-			(a.name ?? a.shortName).localeCompare(b.name ?? b.shortName, undefined, { numeric: true }),
-		);
 		this.groups.set(groups);
 	}
 

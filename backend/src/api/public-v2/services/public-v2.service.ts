@@ -415,7 +415,8 @@ export class PublicV2Service {
 	}
 
 	private groupNames(event: Event, groupNames: Map<number, string>) {
-		return (event.groupsIds ?? []).map((id) => groupNames.get(id)).filter((name): name is string => !!name);
+		const ids = new Set(event.groupsIds ?? []);
+		return [...groupNames].filter(([id]) => ids.has(id)).map(([, name]) => name);
 	}
 
 	private serializeAlbum(album: Album, coverPhoto: Photo | undefined) {

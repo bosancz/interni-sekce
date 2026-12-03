@@ -118,9 +118,6 @@ export class GroupsListComponent implements ViewWillEnter, ViewWillLeave {
 			includeMemberCounts: true,
 			active: this.showInactive() ? undefined : true,
 		}).then((res) => res.data);
-		groups.sort((a, b) =>
-			(a.name ?? a.shortName).localeCompare(b.name ?? b.shortName, undefined, { numeric: true }),
-		);
 
 		this.groups.set(groups);
 

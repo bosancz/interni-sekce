@@ -23,7 +23,7 @@ export class GroupsRepository {
 			"leader.profilePhotoUpdatedAt",
 		]);
 
-		q.addOrderBy("short_name", "ASC", "NULLS LAST");
+		q.addOrderBy("groups.short_name COLLATE natural_numeric", "ASC", "NULLS LAST");
 
 		if (options.active) q.andWhere({ active: options.active });
 
@@ -108,7 +108,7 @@ export class GroupsRepository {
 				"leader.profilePhotoUpdatedAt",
 			])
 			.where("groups.active = true")
-			.orderBy("groups.short_name", "ASC")
+			.orderBy("groups.short_name COLLATE natural_numeric", "ASC")
 			.getMany();
 	}
 
