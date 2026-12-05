@@ -244,7 +244,7 @@ export class PhotosBrowseComponent {
 		await this.modalService.modal(
 			PhotosEditComponent,
 			{ photos: [...(this.photos() ?? [])], startPhoto: photo },
-			{ backdropDismiss: false, cssClass: "ion-modal-lg" },
+			{ cssClass: "ion-modal-lg" },
 		);
 	}
 

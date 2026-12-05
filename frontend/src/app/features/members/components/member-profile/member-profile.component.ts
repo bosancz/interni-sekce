@@ -42,11 +42,7 @@ export class MemberProfileComponent {
 			const startPhoto = photos.find((photo) => photo.id === source.photoId);
 			if (!startPhoto) throw new Error("Photo not found");
 
-			await this.modalService.modal(
-				PhotosEditComponent,
-				{ photos, startPhoto },
-				{ backdropDismiss: false, cssClass: "ion-modal-lg" },
-			);
+			await this.modalService.modal(PhotosEditComponent, { photos, startPhoto }, { cssClass: "ion-modal-lg" });
 		} catch {
 			this.toastService.toast("Fotku se nepodařilo otevřít.", { color: "warning" });
 		}

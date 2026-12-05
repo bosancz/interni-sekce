@@ -102,7 +102,7 @@ export class MemberNewPhotosComponent {
 		await this.modalService.modal(
 			PhotosEditComponent,
 			{ photos: this.albums().flatMap((group) => group.photos), startPhoto: photo },
-			{ backdropDismiss: false, cssClass: "ion-modal-lg" },
+			{ cssClass: "ion-modal-lg" },
 		);
 	}
 }

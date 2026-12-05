@@ -369,6 +369,10 @@ export class PhotosEditComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
+		const modal = this.elementRef.nativeElement.closest("ion-modal");
+		if (modal)
+			modal.canDismiss = async (_data?: unknown, role?: string) =>
+				role !== "backdrop" || this.canBackdropDismiss();
 		this.rebuildAlbumTags();
 
 		let index = this.photos.findIndex((item) => item.id === this.startPhoto?.id);
@@ -656,6 +660,10 @@ export class PhotosEditComponent implements OnInit, OnDestroy {
 		else this.pressedKeys.delete(event.code);
 	}
 
+	private canBackdropDismiss() {
+		return !this.zoomed() && !this.editingCaption() && !this.faceMenuOpen();
+	}
+
 	private isTopOverlay() {
 		const overlays = document.querySelectorAll(
 			":is(ion-modal, ion-alert, ion-popover, ion-action-sheet, ion-loading, ion-picker-legacy):not(.overlay-hidden)",
@@ -687,8 +695,6 @@ export class PhotosEditComponent implements OnInit, OnDestroy {
 					return this.previousPhoto();
 				case "ArrowRight":
 					return this.nextPhoto();
-				case "Escape":
-					return this.close();
 				case "Home":
 					return this.openPhoto(0);
 				case "End":

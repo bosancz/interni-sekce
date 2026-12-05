@@ -256,7 +256,7 @@ export class AlbumsViewInfoComponent implements OnInit, AfterViewInit, OnDestroy
 		this.photosModal = await this.modalService.modal(
 			PhotosEditComponent,
 			{ photos, startPhoto: photo },
-			{ backdropDismiss: false, cssClass: "ion-modal-lg" },
+			{ cssClass: "ion-modal-lg" },
 		);
 
 		this.photosModal.onWillDismiss().then(() => {

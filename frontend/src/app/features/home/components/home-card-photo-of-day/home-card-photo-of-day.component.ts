@@ -56,7 +56,7 @@ export class HomeCardPhotoOfDayComponent {
 		await this.modalService.modal(
 			PhotosEditComponent,
 			{ photos: [photo], startPhoto: photo },
-			{ backdropDismiss: false, cssClass: "ion-modal-lg" },
+			{ cssClass: "ion-modal-lg" },
 		);
 	}
 }
