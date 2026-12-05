@@ -1,7 +1,7 @@
-import { Component, computed, DestroyRef, ElementRef, OnInit, signal, viewChild } from "@angular/core";
+import { Component, computed, DestroyRef, effect, ElementRef, signal, viewChild } from "@angular/core";
+import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ViewWillEnter, ViewWillLeave } from "@ionic/angular/standalone";
-import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { addIcons } from "ionicons";
 import {
 	calendarOutline,
@@ -11,6 +11,8 @@ import {
 	medkitOutline,
 	personCircleOutline,
 } from "ionicons/icons";
+import { map } from "rxjs/operators";
+import { apiResource } from "src/app/core/helpers/api-resource";
 import { ApiService } from "src/app/core/services/api.service";
 import { ModalService } from "src/app/core/services/modal.service";
 import { TitleService } from "src/app/core/services/title.service";
@@ -40,7 +42,6 @@ import { MemberEventsComponent } from "../../components/member-events/member-eve
 import { MemberPhotosComponent } from "../../components/member-photos/member-photos.component";
 import { MemberProfileComponent } from "../../components/member-profile/member-profile.component";
 
-@UntilDestroy()
 @Component({
 	selector: "members-view",
 	templateUrl: "./members-view.component.html",
@@ -68,8 +69,16 @@ import { MemberProfileComponent } from "../../components/member-profile/member-p
 		VerticalMenuItemComponent,
 	],
 })
-export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeave {
-	member = signal<SDK.MemberResponseWithLinks | undefined>(undefined);
+export class MembersViewComponent implements ViewWillEnter, ViewWillLeave {
+	private memberId = toSignal(this.route.params.pipe(map((params) => parseInt(params.member))));
+
+	private memberResource = apiResource({
+		params: () => this.memberId(),
+		loader: ({ params, abortSignal }) =>
+			this.api.MembersApi.getMember(params, { signal: abortSignal }).then((res) => res.data),
+	});
+
+	member = computed(() => (this.memberResource.hasValue() ? this.memberResource.value() : undefined));
 	view = signal<"health" | "contacts" | "profile" | "events" | "photos">("profile");
 
 	private memberEvents = viewChild(MemberEventsComponent);
@@ -119,13 +128,11 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 		destroyRef: DestroyRef,
 	) {
 		destroyRef.onDestroy(() => this.titleService.removePageTitle(this.el.nativeElement));
-		addIcons({ calendarOutline, personCircleOutline, medkitOutline, callOutline, imagesOutline, gitMergeOutline });
-	}
-
-	ngOnInit() {
-		this.route.params.pipe(untilDestroyed(this)).subscribe((params) => {
-			if (this.member()?.id !== parseInt(params.member)) this.loadMember(parseInt(params.member));
+		effect(() => {
+			const member = this.member();
+			if (member) this.titleService.setPageTitle(this.el.nativeElement, this.getTitleName(member) || null);
 		});
+		addIcons({ calendarOutline, personCircleOutline, medkitOutline, callOutline, imagesOutline, gitMergeOutline });
 	}
 
 	ionViewWillEnter(): void {
@@ -136,16 +143,8 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 		this.memberEvents()?.pause();
 	}
 
-	async loadMember(id: number) {
-		const member = await this.api.MembersApi.getMember(id).then((res) => res.data);
-		this.titleService.setPageTitle(this.el.nativeElement, this.getTitleName(member) || null);
-
-		this.member.set(member);
-	}
-
-	async reloadMember() {
-		const member = this.member();
-		if (member) await this.loadMember(member.id);
+	reloadMember() {
+		this.memberResource.reload();
 	}
 
 	async updateMember(data: SDK.MemberUpdateBody) {
@@ -153,7 +152,7 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 
 		const toast = await this.toastService.toast("Ukládám...");
 
-		this.member.set({ ...this.member()!, ...data });
+		this.memberResource.value.set({ ...this.member()!, ...data });
 
 		try {
 			await this.api.MembersApi.updateMember(this.member()!.id, data);
@@ -165,7 +164,7 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 			this.toastService.toast("Chyba při ukládání.", { color: "danger" });
 		}
 
-		await this.loadMember(this.member()!.id);
+		this.reloadMember();
 	}
 
 	/**
@@ -188,7 +187,7 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 			this.toastService.toast("Chyba při ukládání.", { color: "danger" });
 		}
 
-		await this.loadMember(member.id);
+		this.reloadMember();
 	}
 
 	async delete() {
@@ -239,7 +238,7 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 
 		this.toastService.toast("Členové sloučeni.");
 
-		if (result.targetId === member.id) await this.loadMember(member.id);
+		if (result.targetId === member.id) this.reloadMember();
 		else this.router.navigate(["../", result.targetId], { relativeTo: this.route, replaceUrl: true });
 	}
 
@@ -248,7 +247,7 @@ export class MembersViewComponent implements OnInit, ViewWillEnter, ViewWillLeav
 		if (!member) return;
 
 		await this.api.MembersApi.restoreMember(member.id);
-		await this.loadMember(member.id);
+		this.reloadMember();
 
 		this.toastService.toast(`Člen ${member.nickname} obnoven.`);
 	}
