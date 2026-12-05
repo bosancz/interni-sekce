@@ -70,3 +70,30 @@
 		}
 	}
 }
+
+:host {
+	display: block;
+}
+
+.gallery {
+	position: relative;
+}
+
+:host(.drag-over) .bo-empty-state {
+	border: 2px dashed var(--ion-color-warning);
+	background: color-mix(in srgb, var(--ion-color-warning) 12%, transparent);
+}
+
+:host(.drag-over) .gallery:not(:has(.bo-empty-state))::after {
+	content: "";
+	position: absolute;
+	inset: -0.5rem;
+	border: 2px dashed var(--ion-color-warning);
+	border-radius: var(--bo-radius-card);
+	background: color-mix(in srgb, var(--ion-color-warning) 12%, transparent);
+	pointer-events: none;
+}
+
+.photo-input {
+	display: none;
+}

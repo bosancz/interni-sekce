@@ -136,10 +136,7 @@ export class PhotosUploadComponent extends InputModalComponent<boolean> implemen
 	}
 
 	ngAfterViewInit() {
-		if (this.platformService.isMobile.value) {
-			this.isMobile.set(true);
-			if (!this.photoUploadQueue().length) this.photoInput.nativeElement.click();
-		}
+		if (this.platformService.isMobile.value) this.isMobile.set(true);
 	}
 
 	addPhotosByInput(photoInput: HTMLInputElement) {
