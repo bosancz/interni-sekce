@@ -42,6 +42,8 @@ export class ApiService extends SDK {
 	);
 	private reloadApiEvent = new Subject<void>();
 
+	public readonly reloads = this.reloadApiEvent.asObservable();
+
 	public info = this.watch((signal) => this.RootApi.getApiInfo({ signal })).pipe(
 		map((res) => res.data),
 		shareReplay(1),
