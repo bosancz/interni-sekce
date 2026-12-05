@@ -1,9 +1,18 @@
+<input
+	class="photo-input"
+	type="file"
+	accept="image/jpeg,image/png,image/gif"
+	multiple
+	#photoInput
+	(change)="selectFiles(photoInput)"
+/>
+
 <div class="gallery-header">
 	<h2>Galerie</h2>
 
 	@if (photos()?.length) {
 		<div class="actions">
-			<ion-button (click)="upload.emit()" fill="clear">
+			<ion-button (click)="photoInput.click()" fill="clear">
 				<ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
 				<span class="d-none d-lg-inline">Nahrát fotky</span>
 			</ion-button>
@@ -132,8 +141,8 @@
 			<div class="bo-empty-state">
 				<ion-icon name="image-outline"></ion-icon>
 				<strong>V tomto albu zatím nejsou žádné fotky</strong>
-				<p>Přetáhněte fotky sem nebo je nahrajte.</p>
-				<ion-button fill="solid" color="warning" (click)="upload.emit()">
+				<p>{{ isMobile ? "Vyber je z telefonu." : "Přetáhni je sem z počítače, nebo je vyber." }}</p>
+				<ion-button fill="solid" color="warning" (click)="photoInput.click()">
 					<ion-icon slot="start" name="cloud-upload-outline"></ion-icon> Nahrát fotky
 				</ion-button>
 			</div>

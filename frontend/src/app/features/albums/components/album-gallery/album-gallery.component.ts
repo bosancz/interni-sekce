@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from "@angular/core";
+import { Component, computed, inject, input, output, signal } from "@angular/core";
 import { IonButton, IonCheckbox, IonChip, IonIcon } from "@ionic/angular/standalone";
 import { addIcons } from "ionicons";
 import {
@@ -13,6 +13,7 @@ import {
 	textOutline,
 	trashOutline,
 } from "ionicons/icons";
+import { PlatformService } from "src/app/core/services/platform.service";
 import { PhotoGalleryComponent } from "src/app/shared/components/photo-gallery/photo-gallery.component";
 import { SDK } from "src/sdk";
 import { PhotoListComponent } from "../photo-list/photo-list.component";
@@ -22,6 +23,12 @@ import { PhotoListComponent } from "../photo-list/photo-list.component";
 	templateUrl: "./album-gallery.component.html",
 	styleUrls: ["./album-gallery.component.scss"],
 
+	host: {
+		"[class.drag-over]": "dragOver()",
+		"(dragover)": "onDragOver($event)",
+		"(dragleave)": "onDragLeave($event)",
+		"(drop)": "onDrop($event)",
+	},
 	imports: [IonButton, IonCheckbox, IonChip, IonIcon, PhotoGalleryComponent, PhotoListComponent],
 })
 export class AlbumGalleryComponent {
@@ -35,7 +42,7 @@ export class AlbumGalleryComponent {
 	savingCaptions = input<boolean>(false);
 	canReviewFaces = input<boolean>(false);
 
-	upload = output<void>();
+	filesSelected = output<File[]>();
 	reviewFaces = output<void>();
 	viewChange = output<"gallery" | "manage">();
 	sort = output<void>();
@@ -53,6 +60,10 @@ export class AlbumGalleryComponent {
 	longPress = output<SDK.PhotoResponseWithLinks>();
 
 	activeTag = signal<string | null>(null);
+
+	dragOver = signal(false);
+
+	isMobile = inject(PlatformService).isMobile.value;
 
 	allTags = computed(() => {
 		const seen = new Set<string>();
@@ -89,6 +100,31 @@ export class AlbumGalleryComponent {
 
 	toggleTag(tag: string) {
 		this.activeTag.set(this.effectiveTag() === tag ? null : tag);
+	}
+
+	selectFiles(input: HTMLInputElement) {
+		const files = Array.from(input.files ?? []);
+		input.value = "";
+		if (files.length) this.filesSelected.emit(files);
+	}
+
+	onDragOver(event: DragEvent) {
+		if (!event.dataTransfer?.types.includes("Files")) return;
+		event.preventDefault();
+		event.dataTransfer.dropEffect = "copy";
+		this.dragOver.set(true);
+	}
+
+	onDragLeave(event: DragEvent) {
+		if (!(event.currentTarget as Element).contains(event.relatedTarget as Node | null)) this.dragOver.set(false);
+	}
+
+	onDrop(event: DragEvent) {
+		if (!event.dataTransfer?.types.includes("Files")) return;
+		event.preventDefault();
+		this.dragOver.set(false);
+		const files = Array.from(event.dataTransfer.files);
+		if (files.length) this.filesSelected.emit(files);
 	}
 
 	constructor() {

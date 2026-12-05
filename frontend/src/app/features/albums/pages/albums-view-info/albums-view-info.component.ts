@@ -444,9 +444,11 @@ export class AlbumsViewInfoComponent implements OnInit, AfterViewInit, OnDestroy
 		);
 	}
 
-	async uploadPhotos() {
+	async uploadPhotos(files: File[]) {
 		const album = this.album();
 		if (!album) return;
+
+		this.photoUploadService.add(album, files);
 
 		await this.modalService.componentModal(
 			PhotosUploadComponent,

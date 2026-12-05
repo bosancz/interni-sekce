@@ -2,7 +2,7 @@ import { DatePipe } from "@angular/common";
 import { Component, computed, input, output, signal } from "@angular/core";
 import { IonButton, IonIcon } from "@ionic/angular/standalone";
 import { addIcons } from "ionicons";
-import { cloudUploadOutline, createOutline, documentTextOutline, trashOutline } from "ionicons/icons";
+import { attachOutline, createOutline, documentTextOutline, trashOutline } from "ionicons/icons";
 import { ApiService } from "src/app/core/services/api.service";
 import { ModalService } from "src/app/core/services/modal.service";
 import { ToastService } from "src/app/core/services/toast.service";
@@ -45,7 +45,7 @@ export class AlbumDescriptionComponent {
 		private readonly modalService: ModalService,
 		private readonly toastService: ToastService,
 	) {
-		addIcons({ cloudUploadOutline, createOutline, documentTextOutline, trashOutline });
+		addIcons({ attachOutline, createOutline, documentTextOutline, trashOutline });
 	}
 
 	async editDescription() {
