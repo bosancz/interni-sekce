@@ -5,7 +5,7 @@ import { cameraOutline } from "ionicons/icons";
 import { ApiService } from "src/app/core/services/api.service";
 import { ModalService } from "src/app/core/services/modal.service";
 import { ToastService } from "src/app/core/services/toast.service";
-import { PhotosEditComponent } from "src/app/features/albums/components/photos-edit/photos-edit.component";
+import { PhotoViewerComponent } from "src/app/features/albums/components/photo-viewer/photo-viewer.component";
 import { TooltipDirective } from "src/app/shared/directives/tooltip.directive";
 import { AccentAbovePipe } from "src/app/shared/pipes/accent-above.pipe";
 import { MemberProfilePhotoUrlPipe } from "src/app/shared/pipes/member-profile-photo-url.pipe";
@@ -42,7 +42,7 @@ export class MemberProfileComponent {
 			const startPhoto = photos.find((photo) => photo.id === source.photoId);
 			if (!startPhoto) throw new Error("Photo not found");
 
-			await this.modalService.modal(PhotosEditComponent, { photos, startPhoto }, { cssClass: "ion-modal-lg" });
+			await this.modalService.modal(PhotoViewerComponent, { photos, startPhoto }, { cssClass: "ion-modal-lg" });
 		} catch {
 			this.toastService.toast("Fotku se nepodařilo otevřít.", { color: "warning" });
 		}

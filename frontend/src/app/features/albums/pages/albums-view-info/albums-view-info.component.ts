@@ -44,7 +44,7 @@ import { AlbumVideosComponent } from "../../components/album-videos/album-videos
 import { AlbumInfoComponent } from "../../components/album-info/album-info.component";
 import { AlbumFaceReviewModalComponent } from "../../components/album-face-review-modal/album-face-review-modal.component";
 import { AlbumTitlePhotoModalComponent } from "../../components/album-title-photo-modal/album-title-photo-modal.component";
-import { PhotosEditComponent } from "../../components/photos-edit/photos-edit.component";
+import { PhotoViewerComponent } from "../../components/photo-viewer/photo-viewer.component";
 import { PhotosUploadComponent } from "../../components/photos-upload/photos-upload.component";
 
 const TITLE_PHOTO_ASPECT_RATIO = 7 / 5;
@@ -254,7 +254,7 @@ export class AlbumsViewInfoComponent implements OnInit, AfterViewInit, OnDestroy
 		});
 
 		this.photosModal = await this.modalService.modal(
-			PhotosEditComponent,
+			PhotoViewerComponent,
 			{ photos, startPhoto: photo },
 			{ cssClass: "ion-modal-lg" },
 		);

@@ -138,9 +138,9 @@ function isTextInput(target: EventTarget | null) {
 }
 
 @Component({
-	selector: "bo-photos-edit",
-	templateUrl: "./photos-edit.component.html",
-	styleUrls: ["./photos-edit.component.scss"],
+	selector: "bo-photo-viewer",
+	templateUrl: "./photo-viewer.component.html",
+	styleUrls: ["./photo-viewer.component.scss"],
 
 	imports: [
 		FormsModule,
@@ -164,7 +164,7 @@ function isTextInput(target: EventTarget | null) {
 		PhotoTagsEditorComponent,
 	],
 })
-export class PhotosEditComponent implements OnInit, OnDestroy {
+export class PhotoViewerComponent implements OnInit, OnDestroy {
 	photo = signal<SDK.PhotoResponseWithLinks | undefined>(undefined);
 	@Input() photos!: SDK.PhotoResponseWithLinks[];
 	@Input() startPhoto?: SDK.PhotoResponseWithLinks;
