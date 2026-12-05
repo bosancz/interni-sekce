@@ -18,7 +18,7 @@ import { chevronDown, closeOutline, pricetagOutline } from "ionicons/icons";
 import { ApiService } from "src/app/core/services/api.service";
 import { ModalService } from "src/app/core/services/modal.service";
 import { ToastService } from "src/app/core/services/toast.service";
-import { PhotosEditComponent } from "src/app/features/albums/components/photos-edit/photos-edit.component";
+import { PhotoViewerComponent } from "src/app/features/albums/components/photo-viewer/photo-viewer.component";
 import { MemberSelectorModalComponent } from "src/app/features/events/components/member-selector-modal/member-selector-modal.component";
 import { FilterPillComponent, FilterPillOption } from "src/app/shared/components/filter-pill/filter-pill.component";
 import { PageContentComponent } from "src/app/shared/components/page-content/page-content.component";
@@ -242,9 +242,9 @@ export class PhotosBrowseComponent {
 
 	async openPhoto(photo: SDK.PhotoResponseWithLinks) {
 		await this.modalService.modal(
-			PhotosEditComponent,
+			PhotoViewerComponent,
 			{ photos: [...(this.photos() ?? [])], startPhoto: photo },
-			{ backdropDismiss: false, cssClass: "ion-modal-lg" },
+			{ cssClass: "ion-modal-lg" },
 		);
 	}
 

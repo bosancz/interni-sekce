@@ -5,7 +5,7 @@ import { addIcons } from "ionicons";
 import { imagesOutline } from "ionicons/icons";
 import { ApiService } from "src/app/core/services/api.service";
 import { ModalService } from "src/app/core/services/modal.service";
-import { PhotosEditComponent } from "src/app/features/albums/components/photos-edit/photos-edit.component";
+import { PhotoViewerComponent } from "src/app/features/albums/components/photo-viewer/photo-viewer.component";
 import { CardContentComponent } from "src/app/shared/components/card-content/card-content.component";
 import { CardHeaderComponent } from "src/app/shared/components/card-header/card-header.component";
 import { CardTitleComponent } from "src/app/shared/components/card-title/card-title.component";
@@ -54,9 +54,9 @@ export class HomeCardPhotoOfDayComponent {
 
 	async openPhoto(photo: SDK.PhotoResponseWithLinks) {
 		await this.modalService.modal(
-			PhotosEditComponent,
+			PhotoViewerComponent,
 			{ photos: [photo], startPhoto: photo },
-			{ backdropDismiss: false, cssClass: "ion-modal-lg" },
+			{ cssClass: "ion-modal-lg" },
 		);
 	}
 }
