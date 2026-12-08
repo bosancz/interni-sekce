@@ -19,7 +19,7 @@
 		@if (groupMemberships() === undefined) {
 			<ion-skeleton-text [animated]="true"></ion-skeleton-text>
 		} @else {
-			<ol class="gm-timeline">
+			<ol class="gm-timeline" [class.gm-single]="timeline().length === 1">
 				@for (membership of timeline(); track membership.id) {
 					<li class="gm-item" [class.gm-active]="membership.active">
 						<span class="gm-dot" aria-hidden="true"></span>
@@ -37,6 +37,26 @@
 					<li class="gm-empty">Nikdy nebyl v žádném oddílu.</li>
 				}
 			</ol>
+		}
+
+		@if (member(); as memberValue) {
+			<div class="bo-info-list selectable gm-info">
+				<bo-item label="Role">
+					<span>{{ (memberValue | member: "role") || "-" }}</span>
+					<bo-edit-button
+						slot="end"
+						[disabled]="!memberValue._links.updateMember.allowed"
+						(click)="editRole()"
+					/>
+				</bo-item>
+
+				<bo-item label="Členství">
+					<span>{{ (memberValue | member: "membership") || "-" }}</span>
+					@if (memberValue._links.updateMemberMembership.allowed) {
+						<bo-edit-button slot="end" (click)="editMembership()" />
+					}
+				</bo-item>
+			</div>
 		}
 	</bo-card-content>
 </bo-card>

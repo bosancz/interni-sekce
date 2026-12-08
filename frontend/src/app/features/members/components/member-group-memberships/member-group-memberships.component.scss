@@ -50,6 +50,16 @@
 	}
 }
 
+.gm-single {
+	.gm-item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gm-dot {
+		display: none;
+	}
+}
+
 .gm-dot {
 	justify-self: center;
 	width: 12px;
@@ -102,4 +112,9 @@
 	color: var(--ion-color-medium);
 	font-size: 14px;
 	text-align: center;
+}
+
+.gm-info {
+	margin-top: 16px;
+	border-top: 1px solid var(--bo-card-line);
 }
