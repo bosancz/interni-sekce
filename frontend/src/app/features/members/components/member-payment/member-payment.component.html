@@ -86,37 +86,40 @@
 							</bo-item>
 						</div>
 
-						<div class="qr">
-							<img [src]="paymentValue.qrCodeUrl" alt="QR platba členského příspěvku" loading="lazy" />
+						@if (!paid()) {
+							<div class="qr">
+								<img
+									[src]="paymentValue.qrCodeUrl"
+									alt="QR platba členského příspěvku"
+									loading="lazy"
+								/>
 
-							<!-- Mobile only, and only where the browser has the Web Share API: the share sheet
-							     is what offers the banking apps, and they take the payment out of the QR.
-							     A fee that is already paid is not offered for payment again. -->
-							@if (shareSupported && !paid()) {
-								<ion-button
-									size="small"
-									fill="outline"
-									color="primary"
-									class="qr-share"
-									[disabled]="sharing()"
-									(click)="shareQrCode()"
-									aria-label="Sdílet QR kód do bankovní aplikace"
-								>
-									<ion-icon slot="start" name="share-social-outline" />
-									Zaplatit v bance
-								</ion-button>
-							}
+								@if (shareSupported) {
+									<ion-button
+										size="small"
+										fill="outline"
+										color="primary"
+										class="qr-share"
+										[disabled]="sharing()"
+										(click)="shareQrCode()"
+										aria-label="Sdílet QR kód do bankovní aplikace"
+									>
+										<ion-icon slot="start" name="share-social-outline" />
+										Zaplatit v bance
+									</ion-button>
+								}
 
-							<button type="button" class="qr-custom" (click)="openCustomAmount()">
-								QR pro jinou částku
-							</button>
-						</div>
+								<button type="button" class="qr-custom" (click)="openCustomAmount()">
+									QR pro jinou částku
+								</button>
+							</div>
+						}
 					</div>
 				}
 			</bo-card-content>
 		}
 
-		@if (payment() && detailsVisible()) {
+		@if (payment() && !paid()) {
 			<bo-card-footer>
 				<ion-buttons>
 					<ion-button [href]="mailto()" color="primary" aria-label="Poslat výzvu k platbě e-mailem">

@@ -27,14 +27,6 @@
 				</div>
 
 				<div class="card-col">
-					<bo-member-achievements [member]="member()" />
-				</div>
-
-				<div class="card-col">
-					<bo-member-trainings [member]="member()" />
-				</div>
-
-				<div class="card-col">
 					<bo-member-group-memberships [member]="member()" (reload)="reloadMember()" />
 				</div>
 
@@ -48,6 +40,14 @@
 
 				<div class="card-col">
 					<bo-member-payment [member]="member()" (updateMembership)="updateMemberMembership($event)" />
+				</div>
+
+				<div class="card-col">
+					<bo-member-achievements [member]="member()" />
+				</div>
+
+				<div class="card-col">
+					<bo-member-trainings [member]="member()" />
 				</div>
 			</div>
 
