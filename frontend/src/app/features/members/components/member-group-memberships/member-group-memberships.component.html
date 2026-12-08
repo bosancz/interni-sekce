@@ -19,7 +19,7 @@
 		@if (groupMemberships() === undefined) {
 			<ion-skeleton-text [animated]="true"></ion-skeleton-text>
 		} @else {
-			<ol class="gm-timeline">
+			<ol class="gm-timeline" [class.gm-single]="timeline().length === 1">
 				@for (membership of timeline(); track membership.id) {
 					<li class="gm-item" [class.gm-active]="membership.active">
 						<span class="gm-dot" aria-hidden="true"></span>

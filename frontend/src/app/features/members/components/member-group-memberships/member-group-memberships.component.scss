@@ -50,6 +50,16 @@
 	}
 }
 
+.gm-single {
+	.gm-item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gm-dot {
+		display: none;
+	}
+}
+
 .gm-dot {
 	justify-self: center;
 	width: 12px;
