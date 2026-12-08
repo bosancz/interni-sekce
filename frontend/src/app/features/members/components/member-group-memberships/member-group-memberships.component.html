@@ -38,5 +38,25 @@
 				}
 			</ol>
 		}
+
+		@if (member(); as memberValue) {
+			<div class="bo-info-list selectable gm-info">
+				<bo-item label="Role">
+					<span>{{ (memberValue | member: "role") || "-" }}</span>
+					<bo-edit-button
+						slot="end"
+						[disabled]="!memberValue._links.updateMember.allowed"
+						(click)="editRole()"
+					/>
+				</bo-item>
+
+				<bo-item label="Členství">
+					<span>{{ (memberValue | member: "membership") || "-" }}</span>
+					@if (memberValue._links.updateMemberMembership.allowed) {
+						<bo-edit-button slot="end" (click)="editMembership()" />
+					}
+				</bo-item>
+			</div>
+		}
 	</bo-card-content>
 </bo-card>

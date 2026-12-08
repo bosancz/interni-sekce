@@ -27,12 +27,9 @@
 				</div>
 
 				<div class="card-col">
-					<bo-member-group-memberships [member]="member()" (reload)="reloadMember()" />
-				</div>
-
-				<div class="card-col">
-					<bo-member-membership
+					<bo-member-group-memberships
 						[member]="member()"
+						(reload)="reloadMember()"
 						(update)="updateMember($event)"
 						(updateMembership)="updateMemberMembership($event)"
 					/>
