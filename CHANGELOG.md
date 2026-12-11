@@ -1,3 +1,7 @@
+## v4.41.3 — 2026-12-11
+
+- <span class="changelog-type" title="patch">🚸</span> [Karta Oddíl v profilu člena už neukazuje členství](https://github.com/bosancz/interni-sekce/commit/f9081deb6c9e3b354efa455764f72e3b404bacd7) (#891) <span class="changelog-credit" title="Kopec a Claude"><a class="changelog-author" href="https://github.com/SmallhillCZ"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/1273865?v=4&amp;s=48" alt="Kopec"></a><span class="changelog-committer"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/81847?v=4&amp;s=48" alt="Claude"></span></span>
+
 ## v4.41.2 — 2026-12-08
 
 - <span class="changelog-type" title="patch">🚸</span> [Karta Oddíl s jediným oddílem bez časové osy](https://github.com/bosancz/interni-sekce/commit/9ae7d2be2c4869f5cb9df824e49b0ef0d46f37e6) <span class="changelog-credit" title="Lef a Claude"><span class="changelog-author"><span class="changelog-avatar changelog-initials">L</span></span><span class="changelog-committer"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/81847?v=4&amp;s=48" alt="Claude"></span></span>
