@@ -4,8 +4,6 @@ import { IonIcon, IonSkeletonText } from "@ionic/angular/standalone";
 import { addIcons } from "ionicons";
 import { ellipsisVertical, flagOutline } from "ionicons/icons";
 import { MemberRoles } from "src/app/core/config/member-roles";
-import { MembershipPaymentStates } from "src/app/core/config/membership";
-import { currentMembershipYear, isMembershipPaid } from "src/app/core/helpers/membership";
 import { ApiService } from "src/app/core/services/api.service";
 import { GroupsService } from "src/app/core/services/groups.service";
 import { ModalService } from "src/app/core/services/modal.service";
@@ -20,7 +18,6 @@ import {
 } from "src/app/shared/components/dropdown-menu/dropdown-menu.component";
 import { EditButtonComponent } from "src/app/shared/components/edit-button/edit-button.component";
 import { GroupBadgeComponent } from "src/app/shared/components/group-badge/group-badge.component";
-import { ItemComponent } from "src/app/shared/components/item/item.component";
 import { MemberPipe } from "src/app/shared/pipes/member.pipe";
 import { compareGroupMemberships } from "src/helpers/member-groups";
 import { SDK } from "src/sdk";
@@ -42,7 +39,6 @@ import {
 		IonSkeletonText,
 		DropdownMenuComponent,
 		GroupBadgeComponent,
-		ItemComponent,
 		EditButtonComponent,
 		MemberPipe,
 	],
@@ -51,9 +47,6 @@ export class MemberGroupMembershipsComponent {
 	member = input<SDK.MemberResponseWithLinks | null | undefined>();
 	reload = output<void>();
 	update = output<SDK.MemberUpdateBody>();
-	updateMembership = output<SDK.MemberMembershipUpdateBody>();
-
-	readonly membershipYear = currentMembershipYear();
 
 	groupMemberships = signal<SDK.GroupMembershipResponseWithLinks[] | undefined>(undefined);
 
@@ -132,22 +125,6 @@ export class MemberGroupMembershipsComponent {
 		});
 
 		if (role !== null) this.update.emit({ role });
-	}
-
-	async editMembership() {
-		const paid = isMembershipPaid(this.member()?.membership, this.membershipYear);
-
-		const result = await this.modalService.selectModal<boolean>({
-			header: `Členský příspěvek ${this.membershipYear}`,
-			buttonText: "Uložit",
-			values: [
-				{ label: MembershipPaymentStates.zaplaceno.title, value: true },
-				{ label: MembershipPaymentStates.nezaplaceno.title, value: false },
-			],
-			value: paid,
-		});
-
-		if (result !== null) this.updateMembership.emit({ year: this.membershipYear, paid: result });
 	}
 
 	formatYears(membership: SDK.GroupMembershipResponse) {
