@@ -114,7 +114,18 @@
 	text-align: center;
 }
 
-.gm-info {
-	margin-top: 16px;
+.gm-role {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 12px;
+	padding: 6px 8px 0;
 	border-top: 1px solid var(--bo-card-line);
+	font-size: 14px;
+	color: var(--bo-muted);
+}
+
+.gm-role-value {
+	color: var(--bo-ink);
+	font-weight: 700;
 }
