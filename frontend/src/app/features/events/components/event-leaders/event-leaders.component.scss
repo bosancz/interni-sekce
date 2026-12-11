@@ -1,3 +1,5 @@
+@use "src/styles/inactive-group" as *;
+
 :host {
 	display: block;
 	min-width: 0;
@@ -65,10 +67,14 @@
 	height: 2.25rem;
 	overflow: hidden;
 	border-radius: 50%;
-	background-color: var(--bo-neutral-badge);
+	background-color: var(--group-color, var(--bo-neutral-badge));
 	color: #fff;
 	font-size: 0.95rem;
 	font-weight: 800;
+
+	&.inactive {
+		@include inactive-group-background(var(--group-color, var(--bo-neutral-badge)));
+	}
 
 	img {
 		width: 100%;

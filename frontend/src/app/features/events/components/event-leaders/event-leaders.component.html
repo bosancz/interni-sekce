@@ -21,7 +21,11 @@
 						</button>
 					}
 					<a class="leader-link" [routerLink]="['/databaze/clenove', leader.memberId]">
-						<span class="leader-avatar" [style.background-color]="leader.member?.groupId | group: 'color'">
+						<span
+							class="leader-avatar"
+							[style.--group-color]="leader.member?.lastGroupId | group: 'color'"
+							[class.inactive]="leader.member?.active === false"
+						>
 							@if (leader.member | memberProfilePhotoUrl; as photoUrl) {
 								<img [src]="photoUrl" alt="" />
 							} @else {

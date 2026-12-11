@@ -38,6 +38,7 @@ export class MemberResponse implements Member {
 	@ApiProperty({ type: "string" }) @Trim() nickname!: string;
 	@ApiProperty({ type: "string", enum: MemberRoles, enumName: "MemberRolesEnum" }) role!: MemberRoles;
 	@ApiProperty({ type: "boolean" }) active!: boolean;
+	@ApiProperty({ type: "integer", nullable: true }) lastGroupId!: number | null;
 	@ApiPropertyOptional({ type: GroupMembershipResponse, isArray: true })
 	groupMemberships?: GroupMembershipResponse[];
 	// The fees the member has paid, one per season (see helpers/membership.ts); ask
@@ -115,6 +116,7 @@ export class MemberUpdateBody extends PartialType(
 		"id",
 		"groupId",
 		"active",
+		"lastGroupId",
 		"groupMemberships",
 		"membership",
 		"profilePhotoFaceId",
