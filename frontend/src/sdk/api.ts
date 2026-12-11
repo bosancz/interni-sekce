@@ -6276,6 +6276,12 @@ export namespace SDK {
         'active': boolean;
         /**
          * 
+         * @type {number}
+         * @memberof Member
+         */
+        'lastGroupId': number | null;
+        /**
+         * 
          * @type {string}
          * @memberof Member
          */
@@ -7330,6 +7336,12 @@ export namespace SDK {
         'active': boolean;
         /**
          * 
+         * @type {number}
+         * @memberof MemberResponse
+         */
+        'lastGroupId': number | null;
+        /**
+         * 
          * @type {Array<GroupMembershipResponse>}
          * @memberof MemberResponse
          */
@@ -7676,6 +7688,12 @@ export namespace SDK {
          * @memberof MemberResponseWithLinks
          */
         'active': boolean;
+        /**
+         * 
+         * @type {number}
+         * @memberof MemberResponseWithLinks
+         */
+        'lastGroupId': number | null;
         /**
          * 
          * @type {Array<GroupMembershipResponse>}

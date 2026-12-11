@@ -1,0 +1,9 @@
+@mixin inactive-group-stripes {
+	background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 5px);
+}
+
+@mixin inactive-group-background($color) {
+	background-color: color-mix(in srgb, #{$color} 35%, transparent);
+	color: color-mix(in srgb, #{$color} 70%, black);
+	@include inactive-group-stripes;
+}

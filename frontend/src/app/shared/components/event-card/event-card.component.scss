@@ -1,3 +1,5 @@
+@use "src/styles/inactive-group" as *;
+
 :host {
 	display: block;
 }
@@ -111,7 +113,7 @@ bo-card-content {
 	width: 1.6em;
 	height: 1.6em;
 	border-radius: 50%;
-	background-color: var(--bo-neutral-badge);
+	background-color: var(--group-color, var(--bo-neutral-badge));
 	color: #fff;
 	position: relative;
 	top: calc((1ex - 1cap) / 2 / 0.85);
@@ -120,6 +122,10 @@ bo-card-content {
 	font-size: 0.85em;
 	font-weight: 800;
 	text-transform: uppercase;
+
+	&.inactive {
+		@include inactive-group-background(var(--group-color, var(--bo-neutral-badge)));
+	}
 
 	&:has(img) {
 		padding: 2px;

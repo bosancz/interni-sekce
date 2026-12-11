@@ -1,6 +1,10 @@
 @for (leader of leaders(); track leader.id; let isLast = $last) {
 	<span class="leader"
-		><span class="leader-avatar" [style.background-color]="leader.groupId | group: 'color'">
+		><span
+			class="leader-avatar"
+			[style.--group-color]="leader.lastGroupId | group: 'color'"
+			[class.inactive]="!leader.active"
+		>
 			@if (leader | memberProfilePhotoUrl; as photoUrl) {
 				<img [src]="photoUrl" alt="" />
 			} @else {

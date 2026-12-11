@@ -290,7 +290,7 @@ export class MembersRepository {
 	}
 
 	async createMember(
-		memberData: Partial<Omit<Member, "id" | "groupId" | "active">>,
+		memberData: Partial<Omit<Member, "id" | "groupId" | "active" | "lastGroupId">>,
 		groupId?: number | null,
 		groupActive = true,
 	) {
@@ -308,7 +308,7 @@ export class MembersRepository {
 		});
 	}
 
-	async updateMember(id: number, memberData: Partial<Omit<Member, "id" | "groupId" | "active">>) {
+	async updateMember(id: number, memberData: Partial<Omit<Member, "id" | "groupId" | "active" | "lastGroupId">>) {
 		return this.membersRepository.update(id, memberData);
 	}
 

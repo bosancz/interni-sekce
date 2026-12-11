@@ -217,7 +217,7 @@ export class MongoImportService {
 					? roleTransform[mongoMember.role]
 					: MemberRoles.dite;
 
-			const memberData: Omit<Member, "id" | "groupId" | "active"> = {
+			const memberData: Omit<Member, "id" | "groupId" | "active" | "lastGroupId"> = {
 				function: mongoMember.function ?? null,
 				// The legacy database has no per-year membership fees — imported members start
 				// with no year paid and the fees are recorded here from now on.

@@ -57,7 +57,11 @@
 								class="leader-link"
 								[routerLink]="['/databaze/clenove', leader.id]"
 								(click)="$event.stopPropagation()"
-								><span class="leader-avatar" [style.background-color]="leader.groupId | group: 'color'">
+								><span
+									class="leader-avatar"
+									[style.--group-color]="leader.lastGroupId | group: 'color'"
+									[class.inactive]="!leader.active"
+								>
 									@if (leader | memberProfilePhotoUrl; as photoUrl) {
 										<img [src]="photoUrl" alt="" />
 									} @else {

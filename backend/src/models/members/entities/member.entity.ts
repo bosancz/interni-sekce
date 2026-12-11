@@ -14,7 +14,7 @@ import {
 	PrimaryGeneratedColumn,
 	VirtualColumn,
 } from "typeorm";
-import { memberActiveSql, memberGroupIdSql } from "../helpers/group-memberships";
+import { memberActiveSql, memberGroupIdSql, memberLastGroupIdSql } from "../helpers/group-memberships";
 import { GroupMembership } from "./group-membership.entity";
 import { Group } from "./group.entity";
 import { MemberAchievement } from "./member-achievements.entity";
@@ -51,6 +51,7 @@ export class Member {
 	@Column({ type: "varchar", nullable: false }) nickname!: string;
 	@Column({ type: "enum", enum: MemberRoles, nullable: false }) role!: MemberRoles;
 	@VirtualColumn({ type: "boolean", query: (alias) => memberActiveSql(alias) }) active!: boolean;
+	@VirtualColumn({ type: "integer", query: (alias) => memberLastGroupIdSql(alias) }) lastGroupId!: Group["id"] | null;
 	@Column({ type: "enum", enum: MemberRanks, nullable: true }) rank?: MemberRanks | null;
 	@Column({ type: "varchar", nullable: true }) function?: string | null;
 	@Column({ type: "varchar", nullable: true }) firstName?: string | null;
