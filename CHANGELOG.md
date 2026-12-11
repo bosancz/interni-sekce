@@ -1,3 +1,7 @@
+## v4.41.4 — 2026-12-11
+
+- <span class="changelog-type" title="patch">🚸</span> [Barva avataru vedoucího podle posledního oddílu](https://github.com/bosancz/interni-sekce/commit/b40be69dedd096b2efe27eb5dbbdeadf5726300e) (#893) <span class="changelog-credit" title="Kopec a Claude"><a class="changelog-author" href="https://github.com/SmallhillCZ"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/1273865?v=4&amp;s=48" alt="Kopec"></a><span class="changelog-committer"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/81847?v=4&amp;s=48" alt="Claude"></span></span>
+
 ## v4.41.3 — 2026-12-11
 
 - <span class="changelog-type" title="patch">🚸</span> [Karta Oddíl v profilu člena už neukazuje členství](https://github.com/bosancz/interni-sekce/commit/f9081deb6c9e3b354efa455764f72e3b404bacd7) (#891) <span class="changelog-credit" title="Kopec a Claude"><a class="changelog-author" href="https://github.com/SmallhillCZ"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/1273865?v=4&amp;s=48" alt="Kopec"></a><span class="changelog-committer"><img class="changelog-avatar" src="https://avatars.githubusercontent.com/u/81847?v=4&amp;s=48" alt="Claude"></span></span>
