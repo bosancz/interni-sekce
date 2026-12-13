@@ -310,6 +310,17 @@ export class PhotoViewerComponent implements OnInit, OnDestroy {
 		return { ...info, hasCamera, hasExposure, empty: !hasCamera && !hasExposure && !info.position };
 	});
 	imageRect = signal<{ left: number; top: number; width: number; height: number } | null>(null);
+	facesRect = computed(() => {
+		const rect = this.imageRect();
+		if (!rect) return null;
+		const zoom = this.zoom();
+		return {
+			left: zoom.x + rect.left * zoom.scale,
+			top: zoom.y + rect.top * zoom.scale,
+			width: rect.width * zoom.scale,
+			height: rect.height * zoom.scale,
+		};
+	});
 
 	faceMenuOpen = signal(false);
 	faceMenuEvent = signal<Event | undefined>(undefined);
