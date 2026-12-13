@@ -323,7 +323,6 @@
 								class="zoom-stage"
 								[class.animated]="slide.offset === 0 && zoomAnimated()"
 								[style.transform]="slide.offset === 0 ? zoomTransform() : null"
-								[style.--zoom]="slide.offset === 0 ? zoom().scale : 1"
 							>
 								<img
 									class="image"
@@ -349,42 +348,40 @@
 											(load)="hiResLoaded.set(true)"
 										/>
 									}
-									@if (facesVisible() && imageRect(); as rect) {
-										<div
-											class="faces-layer"
-											[style.left.px]="rect.left"
-											[style.top.px]="rect.top"
-											[style.width.px]="rect.width"
-											[style.height.px]="rect.height"
-										>
-											@for (face of faces(); track face.id) {
-												<button
-													type="button"
-													class="face"
-													[class.assigned]="!!face.member"
-													[class.auto]="face.assignment === 'auto'"
-													[style.left.%]="face.x * 100"
-													[style.top.%]="face.y * 100"
-													[style.width.%]="face.width * 100"
-													[style.height.%]="face.height * 100"
-													[attr.aria-label]="face.member?.nickname ?? 'Neznámý obličej'"
-													[attr.data-face-id]="face.id"
-													(click)="$event.detail === 0 && openFaceMenu($event, face)"
-												>
-													@if (face.member) {
-														<span class="face-label"
-															>{{
-																face.emotion
-																	? faceEmotions[face.emotion].emoji + " "
-																	: ""
-															}}{{ face.member.nickname
-															}}{{ face.assignment === "auto" ? "?" : "" }}</span
-														>
-													}
-												</button>
-											}
-										</div>
-									}
+								}
+							</div>
+						}
+						@if (slide.offset === 0 && facesVisible() && facesRect(); as rect) {
+							<div
+								class="faces-layer"
+								[class.animated]="zoomAnimated()"
+								[style.left.px]="rect.left"
+								[style.top.px]="rect.top"
+								[style.width.px]="rect.width"
+								[style.height.px]="rect.height"
+							>
+								@for (face of faces(); track face.id) {
+									<button
+										type="button"
+										class="face"
+										[class.assigned]="!!face.member"
+										[class.auto]="face.assignment === 'auto'"
+										[style.left.%]="face.x * 100"
+										[style.top.%]="face.y * 100"
+										[style.width.%]="face.width * 100"
+										[style.height.%]="face.height * 100"
+										[attr.aria-label]="face.member?.nickname ?? 'Neznámý obličej'"
+										[attr.data-face-id]="face.id"
+										(click)="$event.detail === 0 && openFaceMenu($event, face)"
+									>
+										@if (face.member) {
+											<span class="face-label"
+												>{{ face.emotion ? faceEmotions[face.emotion].emoji + " " : ""
+												}}{{ face.member.nickname
+												}}{{ face.assignment === "auto" ? "?" : "" }}</span
+											>
+										}
+									</button>
 								}
 							</div>
 						}
