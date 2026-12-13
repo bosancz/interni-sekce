@@ -30,6 +30,10 @@ $dateHeight: 26px;
 	overflow: hidden;
 	padding-top: $dateHeight;
 	border-top: 1px solid var(--calendar-week-line);
+
+	&:last-child {
+		border-bottom: 1px solid var(--calendar-week-line);
+	}
 }
 
 .events {
