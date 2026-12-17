@@ -14,6 +14,7 @@ import { MemberProfilePhotoUrlPipe } from "src/app/shared/pipes/member-profile-p
 import { TypographyPipe } from "src/app/shared/pipes/typography.pipe";
 import { SDK } from "src/sdk";
 import { AlbumVideoModalComponent } from "../album-video-modal/album-video-modal.component";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 interface AlbumVideoView {
 	video: SDK.AlbumVideoResponseWithLinks;
@@ -26,6 +27,7 @@ interface AlbumVideoView {
 	styleUrl: "./album-videos.component.scss",
 	host: { "[class.compact]": "!videos()?.length" },
 	imports: [
+		MemberNamePipe,
 		IonButton,
 		IonIcon,
 		RouterLink,

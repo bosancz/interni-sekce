@@ -134,7 +134,7 @@
 			<div class="pb-members">
 				@for (item of selectedMembers(); track item.id) {
 					<span class="pb-member">
-						{{ item.member ? item.member.nickname || item.member.firstName : "…" }}
+						{{ item.member ? (item.member | memberName) : "…" }}
 						<button type="button" aria-label="Odebrat" (click)="removeMember(item.id)">
 							<ion-icon name="close-outline"></ion-icon>
 						</button>

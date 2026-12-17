@@ -13,6 +13,7 @@ import { CardComponent } from "src/app/shared/components/card/card.component";
 import { DateRangePipe } from "src/app/shared/pipes/date-range.pipe";
 import { PhotoImageUrlPipe } from "src/app/shared/pipes/photo-image-url.pipe";
 import { SDK } from "src/sdk";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 @Component({
 	selector: "bo-home-card-photo-of-day",
@@ -20,6 +21,7 @@ import { SDK } from "src/sdk";
 	styleUrls: ["./home-card-photo-of-day.component.scss"],
 
 	imports: [
+		MemberNamePipe,
 		DateRangePipe,
 		RouterLink,
 		IonIcon,

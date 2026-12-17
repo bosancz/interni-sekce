@@ -46,10 +46,10 @@
 						<bo-avatar
 							class="av-avatar"
 							[photoUrl]="member | memberProfilePhotoUrl"
-							[initials]="member.nickname.slice(0, 1)"
+							[initials]="(member | memberName).slice(0, 1)"
 							[color]="member.groupId | group: 'color'"
 						/>
-						<span>{{ member.nickname }}</span>
+						<span>{{ member | memberName }}</span>
 						<button type="button" title="Odebrat" (click)="removeMember(member)">
 							<ion-icon name="close-outline"></ion-icon>
 						</button>

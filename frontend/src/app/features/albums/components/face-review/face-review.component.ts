@@ -22,6 +22,8 @@ import { PhotoImageUrlPipe } from "src/app/shared/pipes/photo-image-url.pipe";
 import { TypographyPipe } from "src/app/shared/pipes/typography.pipe";
 import { FACE_EMOTIONS } from "src/helpers/face-emotions";
 import { SDK } from "src/sdk";
+import { getMemberName } from "src/helpers/member-name";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 const SEEN_PHOTOS_LIMIT = 300;
 const HISTORY_LIMIT = 50;
@@ -29,7 +31,7 @@ const HISTORY_LIMIT = 50;
 type HistoryEntry = { review: SDK.FaceReviewResponse; decided: boolean; counted: boolean };
 
 type FaceOption = {
-	member: { id: number; nickname: string };
+	member: SDK.MemberResponse;
 	score: number | null;
 	kind: "auto" | "candidate" | null;
 };
@@ -69,6 +71,7 @@ const FILTERS: { value: SDK.FaceReviewFilterEnum | null; label: string; chip: st
 	templateUrl: "./face-review.component.html",
 	styleUrl: "./face-review.component.scss",
 	imports: [
+		MemberNamePipe,
 		IonButton,
 		IonContent,
 		IonIcon,
@@ -97,7 +100,7 @@ export class FaceReviewComponent implements OnInit {
 	scopeEvent = signal<Event | undefined>(undefined);
 	scopeLabel = computed(() => {
 		const filter = this.filter();
-		if (filter === "member" && this.member()) return this.member()!.nickname;
+		if (filter === "member" && this.member()) return getMemberName(this.member());
 		return FILTERS.find((item) => item.value === filter)?.label ?? "";
 	});
 
@@ -107,7 +110,7 @@ export class FaceReviewComponent implements OnInit {
 		return [
 			ORDERS.find((order) => order.value === this.order())?.description,
 			filter === "member" && member
-				? `Jen ${member.nickname}.`
+				? `Jen ${getMemberName(member)}.`
 				: FILTERS.find((item) => item.value === filter)?.description,
 		]
 			.filter(Boolean)

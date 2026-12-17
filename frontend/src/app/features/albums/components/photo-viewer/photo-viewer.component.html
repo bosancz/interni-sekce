@@ -370,14 +370,14 @@
 										[style.top.%]="face.y * 100"
 										[style.width.%]="face.width * 100"
 										[style.height.%]="face.height * 100"
-										[attr.aria-label]="face.member?.nickname ?? 'Neznámý obličej'"
+										[attr.aria-label]="face.member ? (face.member | memberName) : 'Neznámý obličej'"
 										[attr.data-face-id]="face.id"
 										(click)="$event.detail === 0 && openFaceMenu($event, face)"
 									>
 										@if (face.member) {
 											<span class="face-label"
 												>{{ face.emotion ? faceEmotions[face.emotion].emoji + " " : ""
-												}}{{ face.member.nickname
+												}}{{ face.member | memberName
 												}}{{ face.assignment === "auto" ? "?" : "" }}</span
 											>
 										}
@@ -444,7 +444,8 @@
 									[name]="face.assignment === 'auto' ? 'help-circle-outline' : 'person-outline'"
 								></ion-icon>
 								<ion-label
-									>{{ face.member!.nickname }}{{ face.assignment === "auto" ? "?" : "" }}</ion-label
+									>{{ face.member | memberName
+									}}{{ face.assignment === "auto" ? "?" : "" }}</ion-label
 								>
 							</ion-chip>
 						}
@@ -513,7 +514,7 @@
 								[name]="face.assignment === 'auto' ? 'help-circle-outline' : 'person-outline'"
 							></ion-icon>
 							<ion-label
-								>{{ face.member!.nickname }}{{ face.assignment === "auto" ? "?" : "" }}</ion-label
+								>{{ face.member | memberName }}{{ face.assignment === "auto" ? "?" : "" }}</ion-label
 							>
 						</ion-chip>
 					}
@@ -565,7 +566,7 @@
 						>
 							<ion-icon slot="start" name="checkmark-circle-outline" color="success"></ion-icon>
 							<ion-label>
-								Potvrdit {{ face.member.nickname }}
+								Potvrdit {{ face.member | memberName }}
 								<p>Přiřazeno automaticky{{ matchScoreLabel(face) }}</p>
 							</ion-label>
 						</ion-item>
@@ -585,7 +586,7 @@
 						>
 							<ion-icon slot="start" name="sparkles-outline" color="primary"></ion-icon>
 							<ion-label>
-								Je to {{ suggestion.member.nickname }}?
+								Je to {{ suggestion.member | memberName }}?
 								<p>Návrh, shoda {{ suggestion.score * 100 | number: "1.0-0" }} %</p>
 							</ion-label>
 						</ion-item>
@@ -602,7 +603,7 @@
 					@if (face.member) {
 						<ion-item button [detail]="false" (click)="openMember(face.member.id)">
 							<ion-icon slot="start" name="person-outline"></ion-icon>
-							<ion-label>Otevřít {{ face.member.nickname }}</ion-label>
+							<ion-label>Otevřít {{ face.member | memberName }}</ion-label>
 						</ion-item>
 						@if (face.member._links.updateMemberProfilePhoto.allowed) {
 							<ion-item
@@ -623,7 +624,9 @@
 						>
 							<ion-icon slot="start" name="close-circle-outline"></ion-icon>
 							<ion-label>{{
-								face.assignment === "auto" ? "Není to " + face.member.nickname : "Zrušit přiřazení"
+								face.assignment === "auto"
+									? "Není to " + (face.member | memberName)
+									: "Zrušit přiřazení"
 							}}</ion-label>
 						</ion-item>
 					}

@@ -86,6 +86,8 @@ import {
 } from "src/helpers/photo-exif";
 import { SDK } from "src/sdk";
 import { PhotoTagsEditorComponent } from "../photo-tags-editor/photo-tags-editor.component";
+import { getMemberName } from "src/helpers/member-name";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 interface Point {
 	x: number;
@@ -160,6 +162,7 @@ function isTextInput(target: EventTarget | null) {
 		IonSpinner,
 		IonTitle,
 		PhotoImageUrlPipe,
+		MemberNamePipe,
 		TooltipDirective,
 		PhotoTagsEditorComponent,
 	],
@@ -240,7 +243,7 @@ export class PhotoViewerComponent implements OnInit, OnDestroy {
 	peopleSummary = computed(() =>
 		this.sortedAssignedFaces()
 			.slice(0, PEOPLE_SUMMARY_NAMES)
-			.map((face) => face.member!.nickname + (face.assignment === "auto" ? "?" : ""))
+			.map((face) => getMemberName(face.member) + (face.assignment === "auto" ? "?" : ""))
 			.join(", "),
 	);
 	peopleCountLabel = computed(() => {
@@ -627,7 +630,9 @@ export class PhotoViewerComponent implements OnInit, OnDestroy {
 		if (member.id === this.userService.myMemberId()) {
 			return isCurrent ? "Už je mou profilovkou" : "Nastavit jako mou profilovku";
 		}
-		return isCurrent ? `Už je profilovkou (${member.nickname})` : `Nastavit jako profilovku (${member.nickname})`;
+		return isCurrent
+			? `Už je profilovkou (${getMemberName(member)})`
+			: `Nastavit jako profilovku (${getMemberName(member)})`;
 	}
 
 	async setProfilePhoto(face: SDK.PhotoFaceResponseWithLinks) {

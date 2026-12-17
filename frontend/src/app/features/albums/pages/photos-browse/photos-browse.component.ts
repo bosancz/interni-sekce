@@ -29,6 +29,8 @@ import { PhotoGalleryComponent } from "src/app/shared/components/photo-gallery/p
 import { TooltipDirective } from "src/app/shared/directives/tooltip.directive";
 import { FACE_EMOTIONS } from "src/helpers/face-emotions";
 import { SDK } from "src/sdk";
+import { getMemberName } from "src/helpers/member-name";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 const PAGE_SIZE = 60;
 
@@ -47,6 +49,7 @@ interface BrowseFilter {
 	templateUrl: "./photos-browse.component.html",
 	styleUrl: "./photos-browse.component.scss",
 	imports: [
+		MemberNamePipe,
 		PageHeaderComponent,
 		PageFooterComponent,
 		GalleryViewSwitchComponent,
@@ -104,7 +107,7 @@ export class PhotosBrowseComponent {
 		if (!ids.length) return "Lidé";
 		if (ids.length === 1) {
 			const member = this.members().find((item) => item.id === ids[0]);
-			if (member) return `Lidé: ${member.nickname || member.firstName}`;
+			if (member) return `Lidé: ${getMemberName(member)}`;
 		}
 		return `Lidé (${ids.length})`;
 	});
