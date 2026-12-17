@@ -28,6 +28,8 @@ import { PhotoListComponent } from "../photo-list/photo-list.component";
 		"(dragover)": "onDragOver($event)",
 		"(dragleave)": "onDragLeave($event)",
 		"(drop)": "onDrop($event)",
+		"(document:dragstart)": "pageDrag = true",
+		"(document:dragend)": "pageDrag = false",
 	},
 	imports: [IonButton, IonCheckbox, IonChip, IonIcon, PhotoGalleryComponent, PhotoListComponent],
 })
@@ -62,6 +64,8 @@ export class AlbumGalleryComponent {
 	activeTag = signal<string | null>(null);
 
 	dragOver = signal(false);
+
+	protected pageDrag = false;
 
 	isMobile = inject(PlatformService).isMobile.value;
 
@@ -108,8 +112,12 @@ export class AlbumGalleryComponent {
 		if (files.length) this.filesSelected.emit(files);
 	}
 
+	private isFileDrag(event: DragEvent) {
+		return !this.pageDrag && !!event.dataTransfer?.types.includes("Files");
+	}
+
 	onDragOver(event: DragEvent) {
-		if (!event.dataTransfer?.types.includes("Files")) return;
+		if (!this.isFileDrag(event) || !event.dataTransfer) return;
 		event.preventDefault();
 		event.dataTransfer.dropEffect = "copy";
 		this.dragOver.set(true);
@@ -120,7 +128,7 @@ export class AlbumGalleryComponent {
 	}
 
 	onDrop(event: DragEvent) {
-		if (!event.dataTransfer?.types.includes("Files")) return;
+		if (!this.isFileDrag(event) || !event.dataTransfer) return;
 		event.preventDefault();
 		this.dragOver.set(false);
 		const files = Array.from(event.dataTransfer.files);

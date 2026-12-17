@@ -20,6 +20,7 @@
 							[src]="photo | photoImageUrl: 'small'"
 							[style.background-color]="photo.bg"
 							loading="lazy"
+							draggable="false"
 						/>
 					</ion-thumbnail>
 
@@ -103,6 +104,7 @@
 							[src]="photo | photoImageUrl: 'small'"
 							[style.background-color]="photo.bg"
 							loading="lazy"
+							draggable="false"
 						/>
 						@if (photo.titlePhoto) {
 							<span class="title-badge" boTooltip="Titulní fotka"
