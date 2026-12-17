@@ -43,6 +43,10 @@
 - `npm run cli reset-db` zahodí schéma (`DROP SCHEMA ... CASCADE`) a spustí všechny migrace od začátku, s `--seed` rovnou naplní i testovací data; řídí se stejnou značkou. Rozšíření (`postgis`, `cube`, `unaccent`), kolaci i konfiguraci fulltextu vytvářejí samy migrace, značka `app.environment` visí na databázi, ne na schématu — po resetu tedy nic nechybí. Se schématem ale padnou i rozšíření v něm a `CREATE EXTENSION postgis` smí jen superuser (`cube`/`unaccent` jsou trusted), takže příkaz předem odmítne drop na nesuperuserovém spojení, aby databázi nenechal rozbitou uprostřed migrací. V kontejneru je to jediná cesta: `npm run migrations:*` jedou přes `ts-node`, který je devDependency a v image chybí.
 - `SEED_ON_START=true` naplní data při každém startu aplikace (po migracích, `main.ts`) — tahle cesta `--force` nezná, bez značky `test` nebo bez `SEED_PASSWORD` se jen přeskočí s chybou v logu.
 
+## Načítání dat ve frontendu
+
+- **`apiResource()` (`core/helpers/api-resource.ts`) je Angular `resource()`, který se sám znovu načte** při návratu stránky z Ionic zásobníku (`ionViewWillLeave` → `ionViewWillEnter` na nejbližší `.ion-page`; Ionic je posílá jako nebublající DOM události, takže helper funguje i ve vnořené komponentě), při `ApiService.reloadApi()` (změna uživatele, tedy i impersonace) a při návratu na záložku prohlížeče; každý trigger jde vypnout (`reloadOnPageEnter`/`reloadOnApiReload`/`reloadOnFocus: false`). Volá se v injection contextu komponenty. Chyby (kromě zrušených požadavků) posílá do `ErrorHandler`. `value()` v chybovém stavu hází, proto stránka čte přes `hasValue()` (`computed`). Imperativně načtená data (`await api.X.get…()` v `ngOnInit`) drží `_links` z doby načtení — po impersonaci a návratu z ní ukazovala stará oprávnění. Zatím jen detail člena (pilot).
+
 ## Frontend SDK
 
 - `frontend/src/sdk` is generated from the backend's OpenAPI spec — never hand-edit `api.ts`. After changing a backend controller/DTO run `npm run generate:sdk` from `frontend/` (reads `http://127.0.0.1:3000/api/openapi-json`, so the backend must be up). Every NestJS route needs a unique `operationId` (method name) or generation fails validation.
