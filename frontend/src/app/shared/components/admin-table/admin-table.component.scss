@@ -17,6 +17,12 @@ table.table {
 	--bs-table-bg: transparent;
 	--bs-table-striped-bg: var(--bo-paper);
 
+	&.table-hover ::ng-deep > tbody > tr:hover + tr.admin-table-below > *,
+	&.table-hover ::ng-deep > tbody > tr:has(+ tr.admin-table-below:hover) > * {
+		--bs-table-color-state: var(--bs-table-hover-color);
+		--bs-table-bg-state: var(--bs-table-hover-bg);
+	}
+
 	::ng-deep {
 		thead th {
 			background-color: var(--bo-blue-tint);
