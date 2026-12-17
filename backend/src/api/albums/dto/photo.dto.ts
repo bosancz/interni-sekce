@@ -81,6 +81,8 @@ export class AlbumTitlePhotoBody {
 export class PhotoDailyMember {
 	@ApiProperty() id!: number;
 	@ApiProperty() nickname!: string;
+	@ApiPropertyOptional({ type: "string", nullable: true }) firstName?: string | null;
+	@ApiPropertyOptional({ type: "string", nullable: true }) lastName?: string | null;
 }
 
 export class PhotoDailyResponse {

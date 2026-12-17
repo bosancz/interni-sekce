@@ -9559,6 +9559,18 @@ export namespace SDK {
          * @memberof PhotoDailyMember
          */
         'nickname': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof PhotoDailyMember
+         */
+        'firstName'?: string | null;
+        /**
+         * 
+         * @type {string}
+         * @memberof PhotoDailyMember
+         */
+        'lastName'?: string | null;
     }
     
         /**

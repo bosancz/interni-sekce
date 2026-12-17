@@ -3,6 +3,7 @@ import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { extname } from "path";
 import { PaginationOptions } from "src/helpers/pagination";
+import { Member } from "src/models/members/entities/member.entity";
 import { MemberRoles } from "src/models/members/schema/member-roles";
 import { CHILD_PARAMS, childCondition } from "src/models/statistics/statistics.helpers";
 import { User } from "src/models/users/entities/user.entity";
@@ -361,9 +362,12 @@ export class PhotosRepository {
 			.orderBy("faces.x + faces.width / 2", "ASC")
 			.getMany();
 
-		const members = new Map<number, { id: number; nickname: string }>();
+		const members = new Map<number, Pick<Member, "id" | "nickname" | "firstName" | "lastName">>();
 		for (const { member } of faces) {
-			if (member && !members.has(member.id)) members.set(member.id, { id: member.id, nickname: member.nickname });
+			if (member && !members.has(member.id)) {
+				const { id, nickname, firstName, lastName } = member;
+				members.set(member.id, { id, nickname, firstName, lastName });
+			}
 		}
 
 		return { photo, members: [...members.values()] };

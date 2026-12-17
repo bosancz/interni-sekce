@@ -6,6 +6,7 @@ import { ModalLayoutComponent } from "src/app/shared/components/modal-layout/mod
 import { PhotoFaceImageUrlPipe } from "src/app/shared/pipes/photo-face-image-url.pipe";
 import { FACE_EMOTIONS, faceHappiness } from "src/helpers/face-emotions";
 import { SDK } from "src/sdk";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 export interface MemberProfilePhotoModalResult {
 	faceId: number | null;
@@ -15,7 +16,7 @@ export interface MemberProfilePhotoModalResult {
 	selector: "bo-member-profile-photo-modal",
 	templateUrl: "./member-profile-photo-modal.component.html",
 	styleUrl: "./member-profile-photo-modal.component.scss",
-	imports: [ModalLayoutComponent, PhotoFaceImageUrlPipe, IonSpinner],
+	imports: [MemberNamePipe, ModalLayoutComponent, PhotoFaceImageUrlPipe, IonSpinner],
 })
 export class MemberProfilePhotoModalComponent
 	extends InputModalComponent<MemberProfilePhotoModalResult>

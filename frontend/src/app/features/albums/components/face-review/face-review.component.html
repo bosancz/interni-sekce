@@ -96,7 +96,7 @@
 					@if (option.kind === "auto") {
 						<div class="fr-option fr-option-auto" [class.active]="i === activeIndex()">
 							<button type="button" class="fr-option-main" [disabled]="busy()" (click)="confirm(option)">
-								<span class="fr-option-name">{{ option.member.nickname }}</span>
+								<span class="fr-option-name">{{ option.member | memberName }}</span>
 								<span class="fr-option-note">automaticky přiřazený</span>
 							</button>
 							<button
@@ -118,7 +118,7 @@
 							[disabled]="busy()"
 							(click)="confirm(option)"
 						>
-							<span class="fr-option-name">{{ option.member.nickname }}</span>
+							<span class="fr-option-name">{{ option.member | memberName }}</span>
 							<span class="fr-option-score">{{ score(option.score) }}</span>
 						</button>
 					}
@@ -161,7 +161,7 @@
 				(click)="confirm()"
 				[boTooltip]="
 					active()
-						? 'Enter – přiřadí ' + active()!.member.nickname + ', šipky nahoru a dolů vybírají.'
+						? 'Enter – přiřadí ' + (active()!.member | memberName) + ', šipky nahoru a dolů vybírají.'
 						: 'Systém nemá žádný návrh.'
 				"
 			>

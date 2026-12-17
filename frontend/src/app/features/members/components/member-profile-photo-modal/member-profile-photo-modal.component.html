@@ -6,7 +6,7 @@
 			<div class="pp-loading"><ion-spinner name="dots"></ion-spinner></div>
 		} @else if (faces().length) {
 			<p class="pp-helper">
-				Vyber obličej z fotek, na kterých je {{ member.nickname }} označený. Nejusměvavější jsou první.
+				Vyber obličej z fotek, na kterých je {{ member | memberName }} označený. Nejusměvavější jsou první.
 			</p>
 			<div class="pp-grid">
 				@for (face of faces(); track face.id) {
@@ -28,8 +28,8 @@
 			</div>
 		} @else {
 			<p class="pp-helper">
-				{{ member.nickname }} zatím není označený na žádné fotce. Obličej přiřadíš v galerii — otevři fotku a
-				zapni „Obličeje“.
+				{{ member | memberName }} zatím není označený na žádné fotce. Obličej přiřadíš v galerii — otevři fotku
+				a zapni „Obličeje“.
 			</p>
 		}
 	</div>

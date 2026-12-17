@@ -20,6 +20,7 @@ import { PhotoGalleryComponent } from "src/app/shared/components/photo-gallery/p
 import { DateRangePipe } from "src/app/shared/pipes/date-range.pipe";
 import { groupPhotosByAlbum } from "src/helpers/album-photos";
 import { SDK } from "src/sdk";
+import { getMemberName } from "src/helpers/member-name";
 
 const PAGE_SIZE = 200;
 
@@ -50,7 +51,7 @@ export class MemberNewPhotosComponent {
 
 	title = computed(() => {
 		const member = this.member();
-		return member ? `Nové fotky: ${member.nickname || member.firstName}` : "Nové fotky";
+		return member ? `Nové fotky: ${getMemberName(member)}` : "Nové fotky";
 	});
 
 	albums = computed(() => groupPhotosByAlbum(this.photos() ?? []));

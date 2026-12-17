@@ -28,7 +28,7 @@
 									<a
 										[routerLink]="['/databaze/clenove', member.id]"
 										[queryParams]="{ tab: 'photos' }"
-										>{{ member.nickname }}</a
+										>{{ member | memberName }}</a
 									>{{ last ? "" : ", " }}
 								}
 							</span>

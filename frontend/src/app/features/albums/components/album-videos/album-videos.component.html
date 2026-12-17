@@ -78,10 +78,10 @@
 									<bo-avatar
 										class="member-avatar"
 										[photoUrl]="member | memberProfilePhotoUrl"
-										[initials]="member.nickname.slice(0, 1)"
+										[initials]="(member | memberName).slice(0, 1)"
 										[color]="member.groupId | group: 'color'"
 									/>
-									<span>{{ member.nickname }}</span>
+									<span>{{ member | memberName }}</span>
 								</a>
 							}
 						</div>

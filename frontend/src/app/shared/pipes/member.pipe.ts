@@ -3,6 +3,7 @@ import { MemberRoles } from "src/app/core/config/member-roles";
 import { MembershipPaymentStates } from "src/app/core/config/membership";
 import { membershipState } from "src/app/core/helpers/membership";
 import { getAge, getAgeLabel } from "src/helpers/age";
+import { getMemberName } from "src/helpers/member-name";
 import { SDK } from "src/sdk";
 
 @Pipe({
@@ -18,7 +19,7 @@ export class MemberPipe implements PipeTransform {
 
 		switch (property) {
 			case "nickname":
-				return member.nickname || member.firstName || member.lastName || "?";
+				return getMemberName(member);
 
 			case "age": {
 				const age = getAge(member.birthday, referenceDate);

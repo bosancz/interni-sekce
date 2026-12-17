@@ -11,12 +11,13 @@ import { GroupPipe } from "src/app/shared/pipes/group.pipe";
 import { MemberProfilePhotoUrlPipe } from "src/app/shared/pipes/member-profile-photo-url.pipe";
 import { getYoutubeThumbnailUrl, parseYoutubeVideoId } from "src/helpers/youtube";
 import { SDK } from "src/sdk";
+import { MemberNamePipe } from "src/app/shared/pipes/member-name.pipe";
 
 @Component({
 	selector: "bo-album-video-modal",
 	templateUrl: "./album-video-modal.component.html",
 	styleUrl: "./album-video-modal.component.scss",
-	imports: [IonIcon, ModalLayoutComponent, AvatarComponent, MemberProfilePhotoUrlPipe, GroupPipe],
+	imports: [MemberNamePipe, IonIcon, ModalLayoutComponent, AvatarComponent, MemberProfilePhotoUrlPipe, GroupPipe],
 })
 export class AlbumVideoModalComponent extends InputModalComponent<SDK.AlbumVideoResponseWithLinks> implements OnInit {
 	album!: SDK.AlbumResponseWithLinks;
