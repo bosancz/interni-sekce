@@ -456,9 +456,10 @@ export class EventsRepository {
 			.leftJoinAndSelect("attendee.member", "member")
 			.leftJoinAndSelect("member.contacts", "contacts")
 			.leftJoinAndSelect("member.groupMemberships", "groupMemberships")
+			.leftJoinAndSelect("member.membership", "membership")
 			.leftJoinAndSelect("attendee.event", "event")
 			.leftJoinAndSelect("event.attendees", "leaders", "leaders.type = :type", { type: "leader" })
-			.select(["attendee", "member", "contacts", "groupMemberships", "event.id", "leaders"])
+			.select(["attendee", "member", "contacts", "groupMemberships", "membership", "event.id", "leaders"])
 			.withDeleted();
 
 		const attendees = await q.getMany();

@@ -13,6 +13,7 @@ import {
 	barChartOutline,
 	mailOutline,
 	sendOutline,
+	walletOutline,
 	warning,
 } from "ionicons/icons";
 import { HealthSeverities } from "src/app/core/config/health-severity";
@@ -22,6 +23,7 @@ import { ToastService } from "src/app/core/services/toast.service";
 import { MemberSelectorModalComponent } from "src/app/features/events/components/member-selector-modal/member-selector-modal.component";
 import { Action } from "src/app/shared/components/action-buttons/action-buttons.component";
 import { AddButtonComponent } from "src/app/shared/components/add-button/add-button.component";
+import { isMembershipPaid } from "src/app/core/helpers/membership";
 import { getBirthdaysBetween } from "src/helpers/age";
 import { TooltipDirective } from "src/app/shared/directives/tooltip.directive";
 import { getMemberEmails } from "src/helpers/member-contacts";
@@ -123,6 +125,19 @@ export class EventAttendeesComponent implements OnInit, OnDestroy {
 					tone: entry.severity as AttendeeNoteTone,
 					icon: HealthSeverities[entry.severity].icon,
 					text: entry.text,
+				});
+			}
+		}
+
+		const event = this.event();
+		if (event?.dateFrom) {
+			const year = new Date(event.dateFrom).getFullYear();
+			for (const member of this.allMembers()) {
+				if (isMembershipPaid(member.membership, year)) continue;
+				add(member.id, {
+					tone: "medium",
+					icon: "wallet-outline",
+					text: `Nezaplacený příspěvek ${year}`,
 				});
 			}
 		}
@@ -236,6 +251,7 @@ export class EventAttendeesComponent implements OnInit, OnDestroy {
 		private modalService: ModalService,
 	) {
 		addIcons({
+			walletOutline,
 			mailOutline,
 			barChartOutline,
 			sendOutline,
