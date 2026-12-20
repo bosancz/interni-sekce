@@ -1,0 +1,141 @@
+<bo-page-header title="Log akcí" backUrl="/admin">
+	<ion-button slot="end" fill="clear" (click)="load()" boTooltip="Obnovit">
+		<ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+	</ion-button>
+</bo-page-header>
+
+<bo-page-content>
+	<div class="al-page">
+		<div class="al-filters">
+			<bo-filter-pill
+				label="Oblast"
+				[options]="areaOptions"
+				[selected]="selectedAreas()"
+				(selectedChange)="setFilter('oblast', $event)"
+			/>
+			<bo-filter-pill
+				label="Uživatel"
+				[options]="userOptions()"
+				[selected]="selectedUser()"
+				[multiple]="false"
+				[columns]="2"
+				(selectedChange)="setFilter('uzivatel', $event)"
+			/>
+			<bo-filter-pill
+				label="Výsledek"
+				[options]="resultOptions"
+				[selected]="selectedResult()"
+				[multiple]="false"
+				(selectedChange)="setFilter('chyby', $event)"
+			/>
+		</div>
+
+		@if (entries() === undefined) {
+			<ion-skeleton-text [animated]="true" class="al-skeleton"></ion-skeleton-text>
+		} @else {
+			@for (day of days(); track day.date) {
+				<section class="al-day">
+					<h2 class="al-day-title">{{ day.entries[0].createdAt | date: "EEEE d. M. y" }}</h2>
+					<div class="al-list">
+						@for (entry of day.entries; track entry.id) {
+							<div class="al-entry" [class.al-entry-error]="isError(entry)">
+								<div class="al-row">
+									<span class="al-time">{{ entry.createdAt | date: "H:mm:ss" }}</span>
+									<span class="al-who">
+										@if (entry.user) {
+											<button type="button" class="al-user" (click)="filterUser(entry.userId)">
+												{{ userName(entry.user) }}
+											</button>
+										} @else {
+											<span class="muted">nepřihlášený</span>
+										}
+										@if (entry.impersonator) {
+											<span class="muted">
+												(za něj
+												<button
+													type="button"
+													class="al-user"
+													(click)="filterUser(entry.impersonatorId)"
+												>
+													{{ userName(entry.impersonator) }}</button
+												>)
+											</span>
+										}
+									</span>
+									<span class="al-what">
+										<strong>{{ label(entry) }}</strong>
+										@if (summary(entry); as summary) {
+											<span class="al-summary">„{{ summary }}“</span>
+										}
+										@if (target(entry); as target) {
+											<a class="al-target" [routerLink]="target.url">
+												{{ target.label }}
+												<ion-icon name="open-outline"></ion-icon>
+											</a>
+										}
+									</span>
+									<span class="al-status">
+										@if (isError(entry)) {
+											<span class="bo-pill bo-pill-red" [boTooltip]="entry.error ?? ''">
+												Chyba {{ entry.statusCode }}
+											</span>
+										}
+									</span>
+									<button
+										type="button"
+										class="al-toggle"
+										(click)="toggle(entry)"
+										[boTooltip]="expanded().has(entry.id) ? 'Skrýt podrobnosti' : 'Podrobnosti'"
+									>
+										<ion-icon
+											[name]="
+												expanded().has(entry.id) ? 'chevron-up-outline' : 'chevron-down-outline'
+											"
+										></ion-icon>
+									</button>
+								</div>
+
+								@if (expanded().has(entry.id)) {
+									<dl class="al-detail">
+										<dt>Požadavek</dt>
+										<dd>
+											<code>{{ entry.method }} {{ entry.path }}</code>
+										</dd>
+										<dt>Výsledek</dt>
+										<dd>
+											{{ entry.statusCode }}
+											@if (entry.error) {
+												· {{ entry.error }}
+											}
+											<span class="muted"> · {{ entry.durationMs }} ms</span>
+										</dd>
+										@if (entry.body) {
+											<dt>Data</dt>
+											<dd>
+												<pre>{{ entry.body | json }}</pre>
+											</dd>
+										}
+										@if (entry.ip) {
+											<dt>IP adresa</dt>
+											<dd>{{ entry.ip }}</dd>
+										}
+										@if (entry.userAgent) {
+											<dt>Prohlížeč</dt>
+											<dd class="muted">{{ entry.userAgent }}</dd>
+										}
+									</dl>
+								}
+							</div>
+						}
+					</div>
+				</section>
+			} @empty {
+				<p class="muted al-empty">Žádné záznamy.</p>
+			}
+		}
+	</div>
+
+	<ion-infinite-scroll [disabled]="!hasMore()" (ionInfinite)="onInfiniteScroll($any($event))">
+		<ion-infinite-scroll-content></ion-infinite-scroll-content>
+	</ion-infinite-scroll>
+</bo-page-content>

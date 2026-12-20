@@ -25,6 +25,7 @@ export { ConfigurationParameters as SDKConfiguration } from './configuration';
 
 export class SDK {
         AccountApi: SDK.AccountApi;
+        AuditLogApi: SDK.AuditLogApi;
         BackupsApi: SDK.BackupsApi;
         EventsApi: SDK.EventsApi;
         FeedbackApi: SDK.FeedbackApi;
@@ -45,6 +46,7 @@ export class SDK {
             if(!axios) axios = globalAxios.create();
 
             this.AccountApi = new SDK.AccountApi(configuration, axios!);
+            this.AuditLogApi = new SDK.AuditLogApi(configuration, axios!);
             this.BackupsApi = new SDK.BackupsApi(configuration, axios!);
             this.EventsApi = new SDK.EventsApi(configuration, axios!);
             this.FeedbackApi = new SDK.FeedbackApi(configuration, axios!);
@@ -965,6 +967,116 @@ export namespace SDK {
          * @memberof AlbumVideoUpdateBody
          */
         'memberIds'?: Array<number>;
+    }
+    
+        /**
+     * 
+     * @export
+     * @interface AuditLogEntryResponse
+     */
+    export interface AuditLogEntryResponse {
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogEntryResponse
+         */
+        'id': number;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'createdAt': string;
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogEntryResponse
+         */
+        'userId'?: number | null;
+        /**
+         * 
+         * @type {UserResponse}
+         * @memberof AuditLogEntryResponse
+         */
+        'user'?: UserResponse | null;
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogEntryResponse
+         */
+        'impersonatorId'?: number | null;
+        /**
+         * 
+         * @type {UserResponse}
+         * @memberof AuditLogEntryResponse
+         */
+        'impersonator'?: UserResponse | null;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'operation': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'method': string;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'path': string;
+        /**
+         * 
+         * @type {{ [key: string]: string; }}
+         * @memberof AuditLogEntryResponse
+         */
+        'params'?: { [key: string]: string; } | null;
+        /**
+         * 
+         * @type {{ [key: string]: any; }}
+         * @memberof AuditLogEntryResponse
+         */
+        'body'?: { [key: string]: any; } | null;
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogEntryResponse
+         */
+        'resultId'?: number | null;
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogEntryResponse
+         */
+        'statusCode': number;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'error'?: string | null;
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogEntryResponse
+         */
+        'durationMs': number;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'ip'?: string | null;
+        /**
+         * 
+         * @type {string}
+         * @memberof AuditLogEntryResponse
+         */
+        'userAgent'?: string | null;
     }
     
         /**
@@ -10728,6 +10840,12 @@ export namespace SDK {
          * @type {AcLink}
          * @memberof RootResponseLinks
          */
+        'listAuditLog': AcLink;
+        /**
+         * 
+         * @type {AcLink}
+         * @memberof RootResponseLinks
+         */
         'getBackups': AcLink;
         /**
          * 
@@ -12499,6 +12617,133 @@ export namespace SDK {
             axiosRequestConfig["baseURL"] = this.configuration.basePath;
             
             return this.axios.request<void>(axiosRequestConfig);
+        }
+    }
+    
+        
+        
+    
+    
+    /**
+     * Query parameters for listAuditLog operation in AuditLogApi.
+     * @export
+     * @interface AuditLogApiListAuditLogQueryParams
+     */
+    export interface AuditLogApiListAuditLogQueryParams {
+        //userId
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogApiListAuditLog
+         */
+        userId?: number
+    
+        //operations
+        /**
+         * 
+         * @type {Array<string>}
+         * @memberof AuditLogApiListAuditLog
+         */
+        operations?: Array<string>
+    
+        //errors
+        /**
+         * 
+         * @type {boolean}
+         * @memberof AuditLogApiListAuditLog
+         */
+        errors?: boolean
+    
+        //limit
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogApiListAuditLog
+         */
+        limit?: number
+    
+        //offset
+        /**
+         * 
+         * @type {number}
+         * @memberof AuditLogApiListAuditLog
+         */
+        offset?: number
+    }
+    
+    
+    
+    
+    /**
+     * AuditLogApi - object-oriented interface
+     * @export
+     * @class AuditLogApi
+     * @extends {BaseAPI}
+     */
+    export class AuditLogApi extends BaseAPI {
+    
+        constructor(protected override configuration: SDKConfiguration, protected override axios: AxiosInstance = globalAxios) {
+            super(configuration, configuration.basePath, axios);
+        }
+    
+        /**
+         * 
+    
+         * @param {AuditLogApiListAuditLogQueryParams} queryParams Query parameters.
+         * @param {AxiosRequestConfig} [options] Override http request option.
+         * @throws {RequiredError}
+         * @memberof AuditLogApi
+         */
+        
+        public async listAuditLog(
+            queryParams: AuditLogApiListAuditLogQueryParams = {},
+            options: AxiosRequestConfig = {}
+        ) {
+    
+            const localVarPath = `/api/audit-log`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const requestUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (this.configuration) {
+                baseOptions = this.configuration.baseOptions;
+            }
+    
+            const axiosRequestConfig: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options};
+            const requestHeaderParameter = {} as any;
+            const requestQueryParameter = {} as any;
+    
+            // authentication cookieAuth required
+    
+            if (queryParams.userId !== undefined) {
+                requestQueryParameter['userId'] = queryParams.userId;
+            }
+    
+            if (queryParams.operations) {
+                requestQueryParameter['operations'] = queryParams.operations;
+            }
+    
+            if (queryParams.errors !== undefined) {
+                requestQueryParameter['errors'] = queryParams.errors;
+            }
+    
+            if (queryParams.limit !== undefined) {
+                requestQueryParameter['limit'] = queryParams.limit;
+            }
+    
+            if (queryParams.offset !== undefined) {
+                requestQueryParameter['offset'] = queryParams.offset;
+            }
+    
+    
+    
+            setSearchParams(requestUrlObj, requestQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            axiosRequestConfig.headers = {...requestHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+    
+            axiosRequestConfig["url"] = toPathString(requestUrlObj);
+            axiosRequestConfig["baseURL"] = this.configuration.basePath;
+            
+            return this.axios.request<Array<AuditLogEntryResponse>>(axiosRequestConfig);
         }
     }
     

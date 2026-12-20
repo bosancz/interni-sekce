@@ -5,6 +5,7 @@ import { memoryStorage } from "multer";
 import { AccessControlModule } from "./access-control/access-control.module";
 import { AccountModule } from "./api/account/account.module";
 import { AlbumsModule } from "./api/albums/albums.module";
+import { AuditLogModule } from "./api/audit-log/audit-log.module";
 import { BackupsModule } from "./api/backups/backups.module";
 import { EventsModule } from "./api/events/events.module";
 import { FeedbackModule } from "./api/feedback/feedback.module";
@@ -68,6 +69,7 @@ import { SeedModule } from "./seed/seed.module";
 		BugReportsModelModule,
 		BackupsModelModule,
 		BackupsModule,
+		AuditLogModule,
 		NotificationsModule,
 		AlbumsModule,
 		AccessControlModule,
