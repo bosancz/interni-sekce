@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 
 import { AdminHomeComponent } from "./pages/admin-home/admin-home.component";
+import { AuditLogComponent } from "./pages/audit-log/audit-log.component";
 import { BackupsComponent } from "./pages/backups/backups.component";
 import { DeletedUsersListComponent } from "./pages/deleted-users-list/deleted-users-list.component";
 import { BoardMembersComponent } from "./pages/board-members/board-members.component";
@@ -44,4 +45,5 @@ export const adminRoutes: Routes = [
 	{ path: "skoleni", redirectTo: "/databaze/skoleni" },
 	{ path: "workery", title: "Workery", component: WorkersComponent },
 	{ path: "zalohy", title: "Zálohy", component: BackupsComponent },
+	{ path: "log", title: "Log akcí", component: AuditLogComponent },
 ];

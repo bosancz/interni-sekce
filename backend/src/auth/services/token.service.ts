@@ -63,6 +63,8 @@ export class TokenService {
 	async setToken(res: Response, userId: number, impersonatorId?: number) {
 		const token = await this.createToken({ userId, impersonatorId });
 
+		res.locals.authenticatedUserId = userId;
+
 		res.cookie(this.cookieName, token, {
 			sameSite: "none",
 			secure: true,

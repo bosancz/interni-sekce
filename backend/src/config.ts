@@ -272,10 +272,30 @@ const sorting = {
 	maxKeys: 4,
 };
 
+const auditLog = {
+	methods: ["POST", "PUT", "PATCH", "DELETE"],
+	includedOperations: ["loginUsingLink"],
+	excludedOperations: [
+		"setMySettings",
+		"markNotificationRead",
+		"markAllNotificationsRead",
+		"subscribeNotificationDevice",
+		"previewPhotoCategory",
+		"token",
+	],
+	redactedKeys: ["password", "token", "code", "keys", "endpoint", "p256dh", "auth"],
+	maxStringLength: 500,
+	maxArrayLength: 50,
+	maxDepth: 4,
+	defaultLimit: 50,
+	maxLimit: 200,
+};
+
 @Injectable()
 export class Config {
 	announcements = announcements;
 	app = app;
+	auditLog = auditLog;
 	backups = backups;
 	birthdays = birthdays;
 	db = db;
